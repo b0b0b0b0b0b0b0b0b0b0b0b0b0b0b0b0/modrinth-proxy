@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "ダウンロードしたものの新バージョンを追跡",
     "trackDownloadsHint": "オフにすると、「アップデート」タブと Telegram にはお気に入りだけが残ります。",
+    "channelsTitle": "どのバージョンを届けるか",
+    "channelsHint": "ピクセルはオンにしたチャンネルの新しいバージョンだけを届けるよ。お気に入りにもダウンロードにも効くよ。少なくとも 1 つは残してね。",
+    "channelReleaseHint": "完成版。安心して入れられるよ。",
+    "channelBetaHint": "ほぼ完成。新しい要素は入っているけど、バグが出ることもあるよ。",
+    "channelAlphaHint": "いちばん新しくて未完成。真っ先に試したい人向け。",
     "mutedTitle": "ベルでオフにした数：{n}",
     "mutedHint": "ダウンロード履歴で追跡しないことにしたプロジェクトです。",
     "unmuteAll": "すべて元に戻す",

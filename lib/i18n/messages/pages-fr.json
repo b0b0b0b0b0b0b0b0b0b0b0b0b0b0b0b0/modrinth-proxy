@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "Suivre les nouvelles versions des téléchargements",
     "trackDownloadsHint": "Si tu le désactives, seuls les favoris restent dans l’onglet « Mises à jour » et sur Telegram.",
+    "channelsTitle": "Quelles versions apporter",
+    "channelsHint": "Pixel n’apportera les nouvelles versions que des canaux que tu actives — pour les favoris comme pour les téléchargements. Garde-en au moins un.",
+    "channelReleaseHint": "Versions finies — tu peux les installer sans crainte.",
+    "channelBetaHint": "Presque prêtes : les nouveautés sont là, mais des bugs peuvent apparaître.",
+    "channelAlphaHint": "Les plus fraîches et les moins finies — pour ceux qui aiment essayer en premier.",
     "mutedTitle": "Coupés avec la cloche : {n}",
     "mutedHint": "Projets que tu as choisi de ne plus suivre dans l’historique des téléchargements.",
     "unmuteAll": "Tout réactiver",

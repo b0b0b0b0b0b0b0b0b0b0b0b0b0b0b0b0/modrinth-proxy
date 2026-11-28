@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "Sekot lejupielādētā jaunajām versijām",
     "trackDownloadsHint": "Ja izslēgsi, cilnē «Atjauninājumi» un Telegram paliks tikai izlase.",
+    "channelsTitle": "Kādas versijas nest",
+    "channelsHint": "Pikselis nesīs jaunas versijas tikai no ieslēgtajiem kanāliem — gan izlasei, gan lejupielādētajam. Atstāj vismaz vienu.",
+    "channelReleaseHint": "Gatavas versijas — tās var droši likt.",
+    "channelBetaHint": "Gandrīz gatavas: jaunais jau ir, bet reizēm gadās kļūdas.",
+    "channelAlphaHint": "Pašas svaigākās un neapstrādātākās — tiem, kam patīk izmēģināt pirmajiem.",
     "mutedTitle": "Izslēgts ar zvaniņu: {n}",
     "mutedHint": "Projekti, kuriem lejupielāžu vēsturē izvēlējies nesekot.",
     "unmuteAll": "Atgriezt visus",

@@ -1,4 +1,4 @@
-import { getNotifyMutes } from '@/lib/account'
+import { getNotifyMutes, parseUpdateChannels, UPDATE_CHANNELS } from '@/lib/account'
 import { discordBotEnabled, isDiscordGuildMember } from '@/lib/discordBot'
 import { telegramBotId } from '@/lib/telegramAuth'
 import { NotificationSettings } from '../../account/AccountSettings'
@@ -33,6 +33,7 @@ export default async function NotificationSettingsPage() {
         member: discordEnabled && user.discord_id ? await isDiscordGuildMember(user.discord_id) : null,
       }}
       trackDownloads={!user.skip_download_updates}
+      updateChannels={parseUpdateChannels(user.update_channels) || UPDATE_CHANNELS}
       mutedCount={getNotifyMutes(user.id).size}
     />
   )

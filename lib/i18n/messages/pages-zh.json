@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "跟踪已下载内容的新版本",
     "trackDownloadsHint": "关闭后，“更新”标签页和 Telegram 中只保留收藏的内容。",
+    "channelsTitle": "要带来哪些版本",
+    "channelsHint": "像素只会带来你开启的渠道里的新版本——收藏和下载过的都一样。至少保留一个。",
+    "channelReleaseHint": "正式版本——可以放心安装。",
+    "channelBetaHint": "差不多完成了：新内容已经有了，但偶尔会有错误。",
+    "channelAlphaHint": "最新鲜也最不成熟——给喜欢抢先尝试的人。",
     "mutedTitle": "已用铃铛关闭：{n} 个",
     "mutedHint": "你在下载记录中选择不再跟踪的项目。",
     "unmuteAll": "全部恢复",

@@ -768,6 +768,11 @@
   "set": {
     "trackDownloads": "Track new versions of downloads",
     "trackDownloadsHint": "If you turn this off, only favorites stay in the Updates tab and in Telegram.",
+    "channelsTitle": "Which versions to bring",
+    "channelsHint": "Pixel will only bring new versions from the channels you turn on — for both favorites and downloads. Keep at least one on.",
+    "channelReleaseHint": "Finished versions — safe to install.",
+    "channelBetaHint": "Almost ready: the new stuff is there, but bugs can pop up.",
+    "channelAlphaHint": "The freshest and rawest — for those who like to try things first.",
     "mutedTitle": "Muted with the bell: {n}",
     "mutedHint": "Projects you chose not to track in your download history.",
     "unmuteAll": "Unmute all",

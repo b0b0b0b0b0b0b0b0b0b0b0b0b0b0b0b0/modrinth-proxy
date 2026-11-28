@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "Följ nya versioner av nedladdat",
     "trackDownloadsHint": "Stänger du av det finns bara favoriterna kvar på fliken ”Uppdateringar” och i Telegram.",
+    "channelsTitle": "Vilka versioner som ska hämtas",
+    "channelsHint": "Pixel hämtar bara nya versioner från kanalerna du slår på — både för favoriter och nedladdningar. Låt minst en vara på.",
+    "channelReleaseHint": "Färdiga versioner — dem kan du lugnt installera.",
+    "channelBetaHint": "Nästan klara: nyheterna finns redan, men buggar kan dyka upp.",
+    "channelAlphaHint": "De färskaste och råaste — för dig som gillar att testa först.",
     "mutedTitle": "Tystade med klockan: {n}",
     "mutedHint": "Projekt du valt att inte följa i nedladdningshistoriken.",
     "unmuteAll": "Slå på alla igen",

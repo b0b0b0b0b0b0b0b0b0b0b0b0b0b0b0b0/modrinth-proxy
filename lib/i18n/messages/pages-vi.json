@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "Theo dõi phiên bản mới của những thứ đã tải",
     "trackDownloadsHint": "Nếu tắt, ở thẻ “Cập nhật” và trong Telegram chỉ còn mục yêu thích.",
+    "channelsTitle": "Mang những phiên bản nào",
+    "channelsHint": "Pixel chỉ mang phiên bản mới từ những kênh bạn bật — cho cả mục yêu thích lẫn đồ đã tải. Hãy giữ ít nhất một kênh.",
+    "channelReleaseHint": "Phiên bản hoàn chỉnh — cứ yên tâm cài.",
+    "channelBetaHint": "Gần xong: đã có nội dung mới, nhưng đôi khi còn lỗi.",
+    "channelAlphaHint": "Mới nhất và còn thô nhất — dành cho ai thích thử trước tiên.",
     "mutedTitle": "Đã tắt bằng chuông: {n}",
     "mutedHint": "Những dự án bạn chọn không theo dõi trong lịch sử tải xuống.",
     "unmuteAll": "Bật lại tất cả",

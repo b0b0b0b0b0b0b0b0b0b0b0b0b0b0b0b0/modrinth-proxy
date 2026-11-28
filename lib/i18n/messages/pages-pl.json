@@ -750,6 +750,11 @@
   "set": {
     "trackDownloads": "Śledź nowe wersje pobranych",
     "trackDownloadsHint": "Jeśli wyłączysz, w zakładce „Aktualizacje” i w Telegramie zostaną tylko ulubione.",
+    "channelsTitle": "Jakie wersje przynosić",
+    "channelsHint": "Piksel będzie przynosić nowe wersje tylko z włączonych kanałów — i dla ulubionych, i dla pobranych. Zostaw choć jeden.",
+    "channelReleaseHint": "Gotowe wersje — możesz je śmiało instalować.",
+    "channelBetaHint": "Prawie gotowe: nowości już są, ale czasem trafiają się błędy.",
+    "channelAlphaHint": "Najświeższe i najsurowsze — dla tych, którzy lubią próbować pierwsi.",
     "mutedTitle": "Wyciszone dzwonkiem: {n}",
     "mutedHint": "Projekty, których postanowiłeś nie śledzić w historii pobrań.",
     "unmuteAll": "Przywróć wszystkie",

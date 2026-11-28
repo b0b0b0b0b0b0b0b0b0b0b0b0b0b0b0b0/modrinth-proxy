@@ -285,7 +285,13 @@ function browserTimeZone() {
   }
 }
 
-export function NotificationSettings({ telegram, discord, trackDownloads: initialTrack, mutedCount }) {
+const CHANNEL_ROWS = [
+  { id: 'release', title: 'version.release', hint: 'set.channelReleaseHint' },
+  { id: 'beta', title: 'version.beta', hint: 'set.channelBetaHint' },
+  { id: 'alpha', title: 'version.alpha', hint: 'set.channelAlphaHint' },
+]
+
+export function NotificationSettings({ telegram, discord, trackDownloads: initialTrack, updateChannels: initialChannels, mutedCount }) {
   const t = useT()
   const router = useRouter()
   const { busy, setBusy, error, setError, errorFor, save } = useAccountSave()
@@ -302,6 +308,15 @@ export function NotificationSettings({ telegram, discord, trackDownloads: initia
   const [notify, setNotify] = useState(telegram.notify)
   const [discordNotify, setDiscordNotify] = useState(discord.notify)
   const [trackDownloads, setTrackDownloads] = useState(initialTrack)
+  const [channels, setChannels] = useState(initialChannels)
+  const toggleChannel = (id) => {
+    const previous = channels
+    const next = CHANNEL_ROWS.map((row) => row.id).filter((type) => (type === id) !== previous.includes(type))
+    if (next.length === 0) return
+    save('channels', { updateChannels: next }, () => setChannels(next), () => setChannels(previous)).then(
+      (ok) => ok && router.refresh(),
+    )
+  }
   const [quiet, setQuiet] = useState(telegram.quiet)
   const [timezone, setTimezone] = useState(telegram.timezone || '')
   const [savedWindow, setSavedWindow] = useState(() => normalizeQuietWindow(telegram.quietFrom, telegram.quietTo))
@@ -575,6 +590,22 @@ export function NotificationSettings({ telegram, discord, trackDownloads: initia
             }
           />
         </Setting>
+        <Setting title={t('set.channelsTitle')} hint={t('set.channelsHint')} />
+        <div className="mb-3 ml-1 space-y-1 border-l-2 border-modrinth-green/30 pl-4">
+          {CHANNEL_ROWS.map((row) => {
+            const on = channels.includes(row.id)
+            return (
+              <Setting key={row.id} nested title={t(row.title)} hint={t(row.hint)}>
+                <Switch
+                  checked={on}
+                  label={t(row.title)}
+                  disabled={Boolean(busy) || (on && channels.length === 1)}
+                  onChange={() => toggleChannel(row.id)}
+                />
+              </Setting>
+            )
+          })}
+        </div>
         {mutedCount > 0 ? (
           <Setting title={t('set.mutedTitle', { n: mutedCount })} hint={t('set.mutedHint')}>
             <button

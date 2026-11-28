@@ -4,9 +4,11 @@ import {
   isGameLoader,
   isGameVersion,
   isServerCore,
+  isUpdateChannels,
   setAccountPreference,
   setGameProfile,
   setQuietWindow,
+  setUpdateChannels,
   setUserTimezone,
 } from '@/lib/account'
 import { getRequestLocale } from '@/lib/i18n/server'
@@ -61,9 +63,12 @@ export async function POST(request) {
   if (hasQuietWindow && !isValidQuietWindow(body.quietFrom, body.quietTo)) {
     return Response.json({ error: 'bad_request' }, { status: 400 })
   }
-  if (booleans.length === 0 && !unmuteAll && !hasProfile && !hasTimezone && !hasQuietWindow) {
+  const hasChannels = body?.updateChannels !== undefined
+  if (hasChannels && !isUpdateChannels(body.updateChannels)) return Response.json({ error: 'bad_request' }, { status: 400 })
+  if (booleans.length === 0 && !unmuteAll && !hasProfile && !hasTimezone && !hasQuietWindow && !hasChannels) {
     return Response.json({ error: 'bad_request' }, { status: 400 })
   }
+  if (hasChannels) setUpdateChannels(user.id, body.updateChannels)
   if (hasProfile) setGameProfile(user.id, profile)
   if (hasTimezone) setUserTimezone(user.id, body.timezone)
   if (hasQuietWindow) setQuietWindow(user.id, body.quietFrom, body.quietTo)
