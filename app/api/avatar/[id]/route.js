@@ -1,4 +1,4 @@
-import { cachedHead, minecraftHead, normalizeHeadId } from '@/lib/minecraftHead'
+import { minecraftHead, normalizeHeadId, storedHead } from '@/lib/minecraftHead'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +10,7 @@ export async function GET(request, { params }) {
   const uuid = normalizeHeadId(id)
   if (!uuid) return new Response(null, { status: 404 })
 
-  if (!cachedHead(uuid) && !checkRateLimit(`mc-head:${getClientIp(request)}`, RENDER_LIMIT).ok) {
+  if (!(await storedHead(uuid)) && !checkRateLimit(`mc-head:${getClientIp(request)}`, RENDER_LIMIT).ok) {
     return new Response(null, { status: 429, headers: { 'Retry-After': '60', 'Cache-Control': 'no-store' } })
   }
 
