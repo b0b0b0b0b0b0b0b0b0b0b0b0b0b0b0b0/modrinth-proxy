@@ -6,20 +6,6 @@ import { isNewYearSeason, NEW_YEAR_FORCE } from '@/lib/newYear'
 import Garland from './Garland'
 import NewYearGame from './NewYearGame'
 
-const FLAKES = Array.from({ length: 42 }, (_, i) => {
-  const duration = 11 + (i % 10)
-  return {
-    left: ((i * 23) % 100) + (i % 7) * 0.3,
-    delay: -((i * 3.17) % duration),
-    duration,
-    size: 8 + (i % 12),
-    drift: 18 + (i * 13) % 50,
-    kind: i % 3,
-    sway: 5 + (i % 6),
-  }
-})
-
-const MARKS = ['❄', '❅', '❆']
 const HOST_SEL = 'main .universal-card, main .rounded-xl, main .rounded-lg, main .ny-snow-host'
 
 export function driftPath(width, kind, taper = false) {
@@ -84,7 +70,7 @@ function paint(el, kind) {
     el.querySelector(':scope > .newyear-drift')?.remove()
     return
   }
-  const h = inside ? 20 : 16
+  const h = inside ? Math.max(20, Math.round(el.clientHeight)) : 16
   let svg = el.querySelector(':scope > .newyear-drift')
   if (!svg) {
     svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -99,6 +85,8 @@ function paint(el, kind) {
   svg.setAttribute('class', inside ? 'newyear-drift newyear-drift--in' : 'newyear-drift')
   svg.style.left = inside ? '' : `${rl}px`
   svg.style.width = inside ? '' : `${w}px`
+  svg.style.height = inside ? '100%' : ''
+  svg.setAttribute('preserveAspectRatio', inside ? 'xMinYMin meet' : 'xMidYMid meet')
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
   svg.querySelector('path').setAttribute('d', inside ? btnDriftPath(w, kind) : driftPath(w, kind, true))
 }
@@ -166,29 +154,10 @@ export default function NewYearEffects() {
     }
   }, [on, pathname])
 
-  if (!on) return null
-
   return (
     <>
       <Garland />
-      <NewYearGame />
-      <div className="newyear-layer" aria-hidden>
-        {FLAKES.map((flake, i) => (
-          <span
-            key={i}
-            className="newyear-flake"
-            style={{
-              left: `${flake.left}%`,
-              fontSize: `${flake.size}px`,
-              animationDelay: `${flake.delay}s`,
-              animationDuration: `${flake.duration}s, ${flake.sway}s`,
-              '--ny-drift': `${flake.drift}px`,
-            }}
-          >
-            {MARKS[flake.kind]}
-          </span>
-        ))}
-      </div>
+      {on ? <NewYearGame /> : null}
     </>
   )
 }
