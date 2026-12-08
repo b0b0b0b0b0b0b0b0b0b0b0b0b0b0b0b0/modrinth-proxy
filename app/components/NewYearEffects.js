@@ -33,7 +33,7 @@ export function driftPath(width, kind, taper = false) {
     const px = (width * (i - 0.5)) / steps
     d += ` Q ${px} ${cy} ${x} ${5 + ((i + kind) % 2) * 2}`
   }
-  d += ` Q ${width - width * 0.04} ${h - 3} ${width} ${edge} L${width} ${h} Z`
+  d += ` Q ${(width * (steps - 0.5)) / steps} ${h - 3} ${width} ${edge} L${width} ${h} Z`
   return d
 }
 
