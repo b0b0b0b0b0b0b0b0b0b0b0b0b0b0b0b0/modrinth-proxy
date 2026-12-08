@@ -597,6 +597,10 @@
     flex-wrap: wrap;
   }
 
+  html.ny-garland .top-nav-content {
+    padding-top: calc(0.5rem + 8px);
+  }
+
   .top-nav-content.top-nav-content--stack {
     flex-direction: column;
     align-items: stretch;

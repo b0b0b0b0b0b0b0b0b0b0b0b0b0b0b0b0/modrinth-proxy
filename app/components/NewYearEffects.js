@@ -132,6 +132,12 @@ export default function NewYearEffects() {
 
   useEffect(() => {
     if (!on) return
+    document.documentElement.classList.add('ny-garland')
+    return () => document.documentElement.classList.remove('ny-garland')
+  }, [on])
+
+  useEffect(() => {
+    if (!on) return
     let t = 0
     const schedule = () => {
       window.clearTimeout(t)
