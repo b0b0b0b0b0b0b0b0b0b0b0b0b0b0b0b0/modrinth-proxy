@@ -22,17 +22,18 @@ const FLAKES = Array.from({ length: 42 }, (_, i) => {
 const MARKS = ['❄', '❅', '❆']
 const HOST_SEL = 'main .universal-card, main .rounded-xl, main .rounded-lg, main .ny-snow-host'
 
-export function driftPath(width, kind) {
+export function driftPath(width, kind, taper = false) {
   const h = 15
+  const edge = taper ? h : h - 2
   const steps = Math.max(4, Math.round(width / 54))
-  let d = `M0 ${h} L0 ${h - 2}`
+  let d = `M0 ${h} L0 ${edge}`
   for (let i = 1; i < steps; i++) {
     const x = (width * i) / steps
     const cy = 1 + ((i + kind) % 3) * 3.5
     const px = (width * (i - 0.5)) / steps
     d += ` Q ${px} ${cy} ${x} ${5 + ((i + kind) % 2) * 2}`
   }
-  d += ` Q ${width - width * 0.04} ${h - 3} ${width} ${h - 2} L${width} ${h} Z`
+  d += ` Q ${width - width * 0.04} ${h - 3} ${width} ${edge} L${width} ${h} Z`
   return d
 }
 
@@ -73,13 +74,16 @@ function pickHosts() {
 }
 
 function paint(el, kind) {
-  const w = Math.round(el.clientWidth)
+  const style = getComputedStyle(el)
+  const btn = isBtnHost(el)
+  const inside = btn || isFirstInSidebar(el) || ['hidden', 'auto', 'scroll'].includes(style.overflowY)
+  const rl = inside ? 0 : parseFloat(style.borderTopLeftRadius) || 0
+  const rr = inside ? 0 : parseFloat(style.borderTopRightRadius) || 0
+  const w = Math.round(el.clientWidth - rl - rr)
   if (w < 80) {
     el.querySelector(':scope > .newyear-drift')?.remove()
     return
   }
-  const btn = isBtnHost(el)
-  const inside = btn || isFirstInSidebar(el) || ['hidden', 'auto', 'scroll'].includes(getComputedStyle(el).overflowY)
   const h = inside ? 20 : 16
   let svg = el.querySelector(':scope > .newyear-drift')
   if (!svg) {
@@ -93,8 +97,10 @@ function paint(el, kind) {
     el.appendChild(svg)
   }
   svg.setAttribute('class', inside ? 'newyear-drift newyear-drift--in' : 'newyear-drift')
+  svg.style.left = inside ? '' : `${rl}px`
+  svg.style.width = inside ? '' : `${w}px`
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
-  svg.querySelector('path').setAttribute('d', inside ? btnDriftPath(w, kind) : driftPath(w, kind))
+  svg.querySelector('path').setAttribute('d', inside ? btnDriftPath(w, kind) : driftPath(w, kind, true))
 }
 
 function detach(el) {
