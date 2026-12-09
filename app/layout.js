@@ -69,6 +69,7 @@ export async function generateMetadata() {
       icon: '/icon.png?v=2',
       apple: '/icon.png?v=2',
     },
+    verification: { yandex: '63b445e8cd86247b' },
   }
 }
 
