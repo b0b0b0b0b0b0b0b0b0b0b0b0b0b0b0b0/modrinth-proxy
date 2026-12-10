@@ -18,6 +18,7 @@ export const BROWSER_LABELS = {
 const CYRILLIC_LABELS = {
   ru: { yandex: 'Яндекс Браузер' },
   uk: { yandex: 'Яндекс Браузер' },
+  be: { yandex: 'Яндэкс Браўзер' },
   orv: { yandex: 'Яндексъ Браузеръ' },
 }
 
