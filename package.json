@@ -46,7 +46,8 @@
   "overrides": {
     "picomatch@^2": "^2.3.2",
     "picomatch@^4": "^4.0.7",
-    "serialize-javascript": "^7.1.4"
+    "serialize-javascript": "^7.1.4",
+    "terser": "^5.51.3"
   },
   "allowScripts": {
     "better-sqlite3": true
