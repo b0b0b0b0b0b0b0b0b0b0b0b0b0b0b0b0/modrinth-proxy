@@ -6,6 +6,7 @@ import ResourceSidebarContainer from '@/app/components/ResourceSidebarContainer'
 import ContentNavigationWithBanner from '@/app/components/ContentNavigationWithBanner'
 import ResourceHeader from '@/app/components/ResourceHeader'
 import RichMarkdownContent from '@/app/components/RichMarkdownContent'
+import { getRequestLocale } from '@/lib/i18n/server'
 import { notFoundOrThrow } from '@/lib/projectPageError'
 
 export async function generateMetadata(props) {
@@ -35,7 +36,7 @@ export default async function ResourcepackPage(props) {
       getTeamMembers(slug),
     ]);
     
-    pack = filterModContent(pack);
+    pack = filterModContent(pack, await getRequestLocale());
     teamMembers = filterTeamMembers(teamMembers);
     organization = pack.organization ? await getOrganization(pack.organization) : null;
     

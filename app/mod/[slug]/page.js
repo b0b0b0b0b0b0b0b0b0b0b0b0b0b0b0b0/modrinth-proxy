@@ -6,7 +6,7 @@ import ResourceSidebarContainer from '@/app/components/ResourceSidebarContainer'
 import ContentNavigationWithBanner from '@/app/components/ContentNavigationWithBanner'
 import ResourceHeader from '@/app/components/ResourceHeader'
 import RichMarkdownContent from '@/app/components/RichMarkdownContent'
-import { getRequestT } from '@/lib/i18n/server'
+import { getRequestLocale, getRequestT } from '@/lib/i18n/server'
 import { notFoundOrThrow } from '@/lib/projectPageError'
 
 export async function generateMetadata(props) {
@@ -73,7 +73,7 @@ export default async function ModPage(props) {
       getTeamMembers(slug),
     ]);
     
-    mod = filterModContent(mod);
+    mod = filterModContent(mod, await getRequestLocale());
     organization = mod.organization ? await getOrganization(mod.organization) : null;
     teamMembers = filterTeamMembers(teamMembers);
 

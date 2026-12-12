@@ -38,7 +38,7 @@ export async function generateMetadata(props) {
 
 export default async function ServerPage(props) {
   const params = await props.params
-  const { t } = await getRequestT()
+  const { t, locale } = await getRequestT()
   const { slug } = params;
 
   if (await isProjectBlocked(slug)) {
@@ -52,7 +52,7 @@ export default async function ServerPage(props) {
       getTeamMembers(slug),
     ]);
     
-    server = filterModContent(server);
+    server = filterModContent(server, locale);
     teamMembers = filterTeamMembers(teamMembers);
     organization = server.organization ? await getOrganization(server.organization) : null;
     
