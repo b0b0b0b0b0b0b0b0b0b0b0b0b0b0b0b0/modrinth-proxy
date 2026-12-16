@@ -47,11 +47,11 @@ export default async function ShaderVersionsPage(props) {
       <IconPreload iconUrl={shader.icon_url} />
       <ResourceHeader resource={shader} contentType="shader" versions={versions} />
       
-      <ContentNavigationWithBanner resource={shader} contentType="shader" versionsCount={versions.length} galleryCount={shader.gallery?.length || 0} projectColor={shader.color} />
+      <ContentNavigationWithBanner resource={shader} contentType="shader" versionsCount={versions.length} galleryCount={shader.gallery?.length || 0} projectColor={shader.color} projectTitle={shader.title} />
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div className="min-w-0">
-          <VersionsList versions={versions} contentType="shader" slug={slug} initialLoader={searchParams.l || 'all'} projectColor={shader.color} />
+          <VersionsList versions={versions} contentType="shader" slug={slug} initialLoader={searchParams.l || 'all'} projectColor={shader.color} projectTitle={shader.title} />
         </div>
         <ResourceSidebarContainer resource={shader} organization={organization} teamMembers={teamMembers} />
       </div>

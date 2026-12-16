@@ -83,7 +83,7 @@ export default async function ModVersionsPage(props) {
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div className="min-w-0">
-          <VersionsList versions={versions} contentType="mod" slug={slug} initialLoader={initialLoader} projectColor={mod.color} />
+          <VersionsList versions={versions} contentType="mod" slug={slug} initialLoader={initialLoader} projectColor={mod.color} projectTitle={mod.title} />
         </div>
         
         <ResourceSidebarContainer resource={mod} organization={organization} teamMembers={teamMembers} contentType="mod" />

@@ -28,6 +28,8 @@ import DownloadModalPickers from './DownloadModalPickers'
 import DownloadCompatibleVersions from './DownloadCompatibleVersions'
 import DownloadVersionBundledFiles from './DownloadVersionBundledFiles'
 import { getInstallBundleFiles } from '@/lib/downloadBundledFiles'
+import { bmLauncherInstallUri, bmLauncherTypeForRoute, BM_LAUNCHER_SITE_URL } from '@/lib/bmLauncher'
+import { PixelFace } from './PixelOutfit'
 import { Lottie } from 'lottie-react'
 import bookmarkAnimation from '@/public/animations/bookmark.json'
 import noBookmarkAnimation from '@/public/animations/no_bookmark.json'
@@ -197,6 +199,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
   const [favMcVersion, setFavMcVersion] = useState('')
   const [favLoader, setFavLoader] = useState('')
   const [showLauncherHelp, setShowLauncherHelp] = useState(false)
+  const [showBmHelp, setShowBmHelp] = useState(false)
   const [depItems, setDepItems] = useState([])
   const [zipLoading, setZipLoading] = useState(false)
   const [depsZipLoading, setDepsZipLoading] = useState(false)
@@ -217,6 +220,8 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
   }, [contentType, mod?.slug])
 
   const showAppSection = contentRoute === 'mod' || contentRoute === 'modpack'
+
+  const bmLauncherType = bmLauncherTypeForRoute(contentRoute)
 
   const alternateDownloadFormat = useMemo(() => {
     const raw = resolveAlternateProjectFormat({
@@ -269,6 +274,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
     if (isOpen) {
       wasOpenedRef.current = true
       setShowLauncherHelp(false)
+      setShowBmHelp(false)
       const activeFavVersion = favoritesManager.getFavoriteMcVersion(contentType)
       const activeFavLoader = favoritesManager.getFavoriteLoader(contentType)
       setFavMcVersion(activeFavVersion)
@@ -608,6 +614,22 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
     setDepItems([])
   }, [selectedMcVersion, selectedLoader, matchingVersion?.id])
 
+  const bmInstallUri = bmLauncherType
+    ? bmLauncherInstallUri({
+        project: mod?.id,
+        type: bmLauncherType,
+        version: matchingVersion?.id,
+        title: mod?.title,
+      })
+    : null
+
+  const handleBmLauncherClick = () => {
+    window.location.href = bmInstallUri
+    setTimeout(() => {
+      setShowBmHelp(true)
+    }, 1500)
+  }
+
   const buildZipName = () =>
     buildModrinthExtractZipName(mod?.title || mod?.slug, matchingVersion?.version_number)
 
@@ -887,6 +909,37 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
                     <div className="flex h-[2px] w-full rounded-2xl bg-gray-200 dark:bg-gray-800"></div>
                   </div>
                 </>
+              )}
+              {bmLauncherType && (
+                <div className="flex flex-col items-center w-full">
+                  <StyledTooltip label={t('dl.bmTooltip')}>
+                    <button
+                      type="button"
+                      onClick={handleBmLauncherClick}
+                      className="glass-btn w-fit flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl font-semibold text-sm text-gray-900 dark:text-white transition-all duration-200 active:scale-[0.98]"
+                    >
+                      <PixelFace size={18} />
+                      <span>{t('dl.bmInstall')}</span>
+                    </button>
+                  </StyledTooltip>
+                  <div className={`overflow-hidden transition-all duration-300 w-full flex justify-center ${showBmHelp ? 'max-h-12 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
+                    <a
+                      href={BM_LAUNCHER_SITE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
+                    >
+                      {t('dl.bmNoLauncher')}
+                    </a>
+                  </div>
+                </div>
+              )}
+              {bmLauncherType && !showAppSection && (
+                <div className="flex items-center gap-4 px-4 my-2">
+                  <div className="flex h-[2px] w-full rounded-2xl bg-gray-200 dark:bg-gray-800"></div>
+                  <span className="shrink-0 text-sm font-semibold text-gray-500 dark:text-gray-400">{t('dl.or')}</span>
+                  <div className="flex h-[2px] w-full rounded-2xl bg-gray-200 dark:bg-gray-800"></div>
+                </div>
               )}
               <DownloadModalPickers
                 selectedMcVersion={selectedMcVersion}

@@ -7,6 +7,8 @@ import { SERVER_REGIONS } from '@/lib/serverCategories'
 import { serverRegionLabel } from '@/lib/i18n/label'
 import StyledTooltip from './StyledTooltip'
 import { useT } from './I18nProvider'
+import { bmLauncherPlayUri, bmLauncherServerVersion, BM_LAUNCHER_SITE_URL } from '@/lib/bmLauncher'
+import { PixelFace } from './PixelOutfit'
 
 function mapRegion(t, region) {
   if (!region) return ''
@@ -20,6 +22,7 @@ export default function PlayServerSection({ resource, playersOnline, region, add
   const t = useT()
   const [copied, setCopied] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
+  const [bmHelpOpen, setBmHelpOpen] = useState(false)
   const [portalTarget, setPortalTarget] = useState(null)
   const [countdown, setCountdown] = useState(3)
   const [progress, setProgress] = useState(1)
@@ -42,7 +45,23 @@ export default function PlayServerSection({ resource, playersOnline, region, add
   const handlePlay = () => {
     const slug = resource.slug || resource.id
     window.open(`modrinth://server/${slug}`, '_self')
+    setBmHelpOpen(false)
     setModalOpen(true)
+  }
+
+  const bmPlayUri = address && bmLauncherServerVersion(resource)
+    ? bmLauncherPlayUri({
+        server: address.trim(),
+        version: bmLauncherServerVersion(resource),
+        title: resource.title,
+      })
+    : null
+
+  const handleBmPlay = () => {
+    window.location.href = bmPlayUri
+    setTimeout(() => {
+      setBmHelpOpen(true)
+    }, 1500)
   }
 
   useEffect(() => {
@@ -275,6 +294,30 @@ export default function PlayServerSection({ resource, playersOnline, region, add
                 {t('server.downloadApp')}
               </a>
             </div>
+            {bmPlayUri && (
+              <div className="flex flex-col items-center w-full -mt-3">
+                <StyledTooltip label={t('dl.bmTooltip')}>
+                  <button
+                    type="button"
+                    onClick={handleBmPlay}
+                    className="glass-btn w-full h-10 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-white cursor-pointer"
+                  >
+                    <PixelFace size={18} />
+                    {t('server.playBm')}
+                  </button>
+                </StyledTooltip>
+                <div className={`overflow-hidden transition-all duration-300 w-full flex justify-center ${bmHelpOpen ? 'max-h-12 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
+                  <a
+                    href={BM_LAUNCHER_SITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
+                  >
+                    {t('dl.bmNoLauncher')}
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>,
         portalTarget,

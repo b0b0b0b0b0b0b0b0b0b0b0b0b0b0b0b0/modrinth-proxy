@@ -47,11 +47,11 @@ export default async function ResourcepackVersionsPage(props) {
       <IconPreload iconUrl={pack.icon_url} />
       <ResourceHeader resource={pack} contentType="resourcepack" versions={versions} />
       
-      <ContentNavigationWithBanner resource={pack} contentType="resourcepack" versionsCount={versions.length} galleryCount={pack.gallery?.length || 0} projectColor={pack.color} />
+      <ContentNavigationWithBanner resource={pack} contentType="resourcepack" versionsCount={versions.length} galleryCount={pack.gallery?.length || 0} projectColor={pack.color} projectTitle={pack.title} />
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div className="min-w-0">
-          <VersionsList versions={versions} contentType="resourcepack" slug={slug} initialLoader={searchParams.l || 'all'} projectColor={pack.color} />
+          <VersionsList versions={versions} contentType="resourcepack" slug={slug} initialLoader={searchParams.l || 'all'} projectColor={pack.color} projectTitle={pack.title} />
         </div>
         <ResourceSidebarContainer resource={pack} organization={organization} teamMembers={teamMembers} />
       </div>

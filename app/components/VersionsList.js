@@ -22,15 +22,17 @@ import VersionEnvironmentDisplay from './VersionEnvironmentDisplay'
 import StyledTooltip from './StyledTooltip'
 import CatalogPagination from './CatalogPagination'
 import { useT } from './I18nProvider'
+import { PixelFace } from './PixelOutfit'
+import { bmLauncherInstallUri, bmLauncherTypeForRoute } from '@/lib/bmLauncher'
 
 const RELEASE_GAME_VERSION_RE = /^\d+\.\d+(\.\d+)?$/
 
 const ROW_GRID_XL_WITH_ENV =
-  'xl:grid-cols-[40px_minmax(150px,1fr)_minmax(100px,200px)_minmax(100px,200px)_minmax(48px,68px)_minmax(100px,150px)_minmax(80px,100px)_40px]'
+  'xl:grid-cols-[40px_minmax(150px,1fr)_minmax(100px,200px)_minmax(100px,200px)_minmax(48px,68px)_minmax(100px,150px)_minmax(80px,100px)_auto]'
 const ROW_GRID_XL_NO_ENV =
-  'xl:grid-cols-[40px_minmax(150px,1fr)_minmax(100px,200px)_minmax(100px,200px)_minmax(100px,150px)_minmax(80px,100px)_40px]'
+  'xl:grid-cols-[40px_minmax(150px,1fr)_minmax(100px,200px)_minmax(100px,200px)_minmax(100px,150px)_minmax(80px,100px)_auto]'
 const ROW_GRID_XL_RESOURCEPACK =
-  'xl:grid-cols-[40px_minmax(150px,1fr)_minmax(100px,200px)_minmax(100px,150px)_minmax(80px,100px)_40px]'
+  'xl:grid-cols-[40px_minmax(150px,1fr)_minmax(100px,200px)_minmax(100px,150px)_minmax(80px,100px)_auto]'
 
 function sameStringList(a, b) {
   if (a.length !== b.length) return false
@@ -56,6 +58,7 @@ export default function VersionsList({
   contentType,
   slug,
   projectColor,
+  projectTitle,
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -385,6 +388,8 @@ export default function VersionsList({
     currentPage * versionsPerPage
   )
 
+  const bmLauncherType = bmLauncherTypeForRoute(contentType)
+  const actionsWidth = bmLauncherType ? 'w-[76px]' : 'w-9'
   const showEnvironment = contentType === 'plugin'
   const showPlatforms = contentType !== 'resourcepack'
 
@@ -516,7 +521,7 @@ export default function VersionsList({
         </div>
         
         <div
-          className={`hidden sm:grid grid-cols-[40px_minmax(150px,1fr)_minmax(120px,180px)_minmax(100px,150px)_40px] gap-3 px-3 py-2 text-sm font-bold text-gray-300 border-b border-gray-800 ${gridRowXl}`}
+          className={`hidden sm:grid grid-cols-[40px_minmax(150px,1fr)_minmax(120px,180px)_minmax(100px,150px)_auto] gap-3 px-3 py-2 text-sm font-bold text-gray-300 border-b border-gray-800 ${gridRowXl}`}
         >
           <div></div>
           <div>{t('version.name')}</div>
@@ -527,7 +532,7 @@ export default function VersionsList({
           {showEnvironment && <div className="hidden xl:block text-center">{t('version.environment')}</div>}
           <div className="hidden xl:block">{t('version.published')}</div>
           <div className="hidden xl:block">{t('version.downloads')}</div>
-          <div></div>
+          <div className={actionsWidth}></div>
         </div>
 
         {filteredVersions.length === 0 ? (
@@ -543,7 +548,7 @@ export default function VersionsList({
                 <div key={version.id}>
                   <div className="group relative">
                     <div className="px-3 py-2">
-                      <div className={`grid grid-cols-[40px_1fr_40px] max-[390px]:flex max-[390px]:flex-col max-[390px]:items-center sm:grid sm:grid-cols-[40px_minmax(150px,1fr)_minmax(120px,180px)_minmax(100px,150px)_40px] gap-3 items-center ${gridRowXl}`}>
+                      <div className={`grid grid-cols-[40px_1fr_auto] max-[390px]:flex max-[390px]:flex-col max-[390px]:items-center sm:grid sm:grid-cols-[40px_minmax(150px,1fr)_minmax(120px,180px)_minmax(100px,150px)_auto] gap-3 items-center ${gridRowXl}`}>
                         <div className={`glass-edge relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[18px] font-bold ${versionTypeColor}`}>
                           {version.version_type[0].toUpperCase()}
                         </div>
@@ -649,6 +654,25 @@ export default function VersionsList({
                           )}
                         </div>
 
+                        <div className={`relative z-10 flex items-center justify-end gap-1 max-[390px]:mx-auto sm:mx-0 ${actionsWidth}`}>
+                        {bmLauncherType && (
+                          <StyledTooltip label={t('dl.bmInstallTip')} side="top">
+                            <a
+                              href={bmLauncherInstallUri({
+                                project: version.project_id,
+                                type: bmLauncherType,
+                                version: version.id,
+                                title: projectTitle,
+                              })}
+                              onClick={(e) => e.stopPropagation()}
+                              target="_self"
+                              aria-label={t('dl.bmInstallTip')}
+                              className="dl-glass shrink-0 w-9 h-9 flex items-center justify-center rounded-full text-modrinth-green transition-all hover:bg-modrinth-green/15"
+                            >
+                              <PixelFace size={22} />
+                            </a>
+                          </StyledTooltip>
+                        )}
                         {primaryFile && (
                           <StyledTooltip
                             side="top"
@@ -691,6 +715,7 @@ export default function VersionsList({
                             </a>
                           </StyledTooltip>
                         )}
+                        </div>
                       </div>
                     </div>
                   </div>
