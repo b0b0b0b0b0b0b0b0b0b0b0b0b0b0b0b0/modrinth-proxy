@@ -9,6 +9,7 @@ import StyledTooltip from './StyledTooltip'
 import { useT } from './I18nProvider'
 import { bmLauncherPlayUri, bmLauncherServerVersion, BM_LAUNCHER_SITE_URL } from '@/lib/bmLauncher'
 import { PixelFace } from './PixelOutfit'
+import { ExternalLinkIcon } from './ProjectDisclosureIcons'
 
 function mapRegion(t, region) {
   if (!region) return ''
@@ -257,9 +258,9 @@ export default function PlayServerSection({ resource, playersOnline, region, add
                       href={BM_LAUNCHER_SITE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
+                      className="inline-flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
                     >
-                      {t('dl.bmNoLauncher')}
+                      {t('dl.bmNoLauncher')}<ExternalLinkIcon className="w-3.5 h-3.5 shrink-0 -translate-y-px" />
                     </a>
                   </div>
                 </div>

@@ -30,6 +30,7 @@ import DownloadVersionBundledFiles from './DownloadVersionBundledFiles'
 import { getInstallBundleFiles } from '@/lib/downloadBundledFiles'
 import { bmLauncherInstallUri, bmLauncherTypeForRoute, BM_LAUNCHER_SITE_URL } from '@/lib/bmLauncher'
 import { PixelFace } from './PixelOutfit'
+import { ExternalLinkIcon } from './ProjectDisclosureIcons'
 import { Lottie } from 'lottie-react'
 import bookmarkAnimation from '@/public/animations/bookmark.json'
 import noBookmarkAnimation from '@/public/animations/no_bookmark.json'
@@ -927,9 +928,9 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
                       href={BM_LAUNCHER_SITE_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
+                      className="inline-flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
                     >
-                      {t('dl.bmNoLauncher')}
+                      {t('dl.bmNoLauncher')}<ExternalLinkIcon className="w-3.5 h-3.5 shrink-0 -translate-y-px" />
                     </a>
                   </div>
                 </div>
