@@ -1,5 +1,18 @@
 import { NextResponse } from 'next/server'
 import { isPhantomCrawlerPath } from './lib/relativeContentUrls'
+import { LOCALE_COOKIE } from './lib/i18n/config'
+import { resolveLocale } from './lib/i18n/resolveLocale'
+
+const SERVER_LANGUAGE_BY_LOCALE = { orv: 'ru', be: 'ru' }
+
+function addDefaultServerLanguage(url, request) {
+  if (url.pathname !== '/discover/servers' || url.searchParams.has('sl')) return
+  const cookie = request.cookies.get(LOCALE_COOKIE)?.value
+  const accept = request.headers.get('accept-language')
+  if (!cookie && !accept) return
+  const locale = resolveLocale(cookie, accept)
+  url.searchParams.append('sl', SERVER_LANGUAGE_BY_LOCALE[locale] || locale)
+}
 
 export function proxy(request) {
   const { pathname, search } = request.nextUrl
@@ -27,6 +40,7 @@ export function proxy(request) {
       const newUrl = new URL(newPathname + search, request.url)
       if (newPath === '/discover/servers' && !newUrl.searchParams.has('sst')) {
         newUrl.searchParams.set('sst', 'online')
+        addDefaultServerLanguage(newUrl, request)
       }
       return NextResponse.redirect(newUrl, 308)
     }
@@ -35,6 +49,7 @@ export function proxy(request) {
   if (pathname === '/discover/servers' && !request.nextUrl.searchParams.has('sst')) {
     const newUrl = new URL(request.url)
     newUrl.searchParams.set('sst', 'online')
+    addDefaultServerLanguage(newUrl, request)
     return NextResponse.redirect(newUrl, 307)
   }
 

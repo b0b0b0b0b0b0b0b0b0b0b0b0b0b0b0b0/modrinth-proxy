@@ -24,8 +24,6 @@ export default function PlayServerSection({ resource, playersOnline, region, add
   const [modalOpen, setModalOpen] = useState(false)
   const [bmHelpOpen, setBmHelpOpen] = useState(false)
   const [portalTarget, setPortalTarget] = useState(null)
-  const [countdown, setCountdown] = useState(3)
-  const [progress, setProgress] = useState(1)
 
   useEffect(() => {
     setPortalTarget(document.body)
@@ -43,8 +41,6 @@ export default function PlayServerSection({ resource, playersOnline, region, add
   }
 
   const handlePlay = () => {
-    const slug = resource.slug || resource.id
-    window.open(`modrinth://server/${slug}`, '_self')
     setBmHelpOpen(false)
     setModalOpen(true)
   }
@@ -57,6 +53,10 @@ export default function PlayServerSection({ resource, playersOnline, region, add
       })
     : null
 
+  const handleModrinthPlay = () => {
+    window.open(`modrinth://server/${resource.slug || resource.id}`, '_self')
+  }
+
   const handleBmPlay = () => {
     window.location.href = bmPlayUri
     setTimeout(() => {
@@ -67,24 +67,6 @@ export default function PlayServerSection({ resource, playersOnline, region, add
   useEffect(() => {
     if (!modalOpen) return
 
-    setCountdown(3)
-    setProgress(1)
-
-    const startTime = Date.now()
-    const duration = 3000
-
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime
-      const remaining = Math.max(0, duration - elapsed)
-      
-      setProgress(remaining / duration)
-      setCountdown(Math.ceil(remaining / 1000))
-
-      if (remaining <= 0) {
-        clearInterval(interval)
-      }
-    }, 16)
-
     document.body.style.overflow = 'hidden'
 
     return () => {
@@ -93,7 +75,6 @@ export default function PlayServerSection({ resource, playersOnline, region, add
     }
   }, [modalOpen])
 
-  const circumference = 2 * Math.PI * 45
 
   return (
     <div className="flex flex-col gap-2.5 w-full lg:w-[280px] items-center">
@@ -177,33 +158,9 @@ export default function PlayServerSection({ resource, playersOnline, region, add
             className="bg-modrinth-dark card-glass rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl flex flex-col items-center gap-6"
           >
             <div className="flex flex-col gap-6 w-full">
-              {progress > 0 && <div className="relative w-24 h-24 mx-auto flex items-center justify-center">
-                <svg className="absolute w-full h-full -rotate-90" viewBox="0 0 100 100">
-                  <circle
-                    className="stroke-gray-800"
-                    cx="50"
-                    cy="50"
-                    r="45"
-                    fill="none"
-                    strokeWidth="6"
-                  />
-                  <circle
-                    className="stroke-modrinth-green"
-                    cx="50"
-                    cy="50"
-                    r="45"
-                    fill="none"
-                    strokeWidth="6"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={circumference * (1 - progress)}
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span className="text-3xl font-bold text-white z-10">{countdown}</span>
-              </div>}
 
               <h2 className="m-0 text-xl md:text-2xl font-bold text-white text-center">
-                {t('server.openingApp')}
+                {t('server.chooseLauncher')}
               </h2>
 
               <div className="flex flex-col items-center gap-4 bg-gray-900/50 border border-gray-800/80 rounded-2xl p-4 w-full">
@@ -273,6 +230,42 @@ export default function PlayServerSection({ resource, playersOnline, region, add
               </div>
             </div>
 
+            <div className="flex flex-col gap-3 w-full">
+              <button
+                type="button"
+                onClick={handleModrinthPlay}
+                className="download-glass w-full bg-modrinth-green hover:bg-modrinth-green-light text-black font-bold h-10 rounded-xl flex items-center justify-center gap-2 text-sm cursor-pointer transition-colors"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="m5 3 14 9-14 9z" />
+                </svg>
+                {t('server.openModrinth')}
+              </button>
+              {bmPlayUri && (
+                <div className="flex flex-col items-center w-full">
+                  <StyledTooltip label={t('dl.bmTooltip')}>
+                    <button
+                      type="button"
+                      onClick={handleBmPlay}
+                      className="glass-btn w-full h-10 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-white cursor-pointer"
+                    >
+                      <PixelFace size={18} />
+                      {t('server.playBm')}
+                    </button>
+                  </StyledTooltip>
+                  <div className={`overflow-hidden transition-all duration-300 w-full flex justify-center ${bmHelpOpen ? 'max-h-12 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
+                    <a
+                      href={BM_LAUNCHER_SITE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
+                    >
+                      {t('dl.bmNoLauncher')}
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
             <div className="grid grid-cols-2 gap-3 w-full">
               <button
                 onClick={() => setModalOpen(false)}
@@ -283,41 +276,19 @@ export default function PlayServerSection({ resource, playersOnline, region, add
                 </svg>
                 {t('dl.close')}
               </button>
-              <a
-                href="/app"
-                target="_blank"
-                className="download-glass flex-1 bg-modrinth-green hover:bg-modrinth-green-light text-black font-bold h-10 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                </svg>
-                {t('server.downloadApp')}
-              </a>
+              <StyledTooltip label={t('server.downloadAppTip')}>
+                <a
+                  href="/app"
+                  target="_blank"
+                  className="glass-btn flex-1 text-white font-bold h-10 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                  {t('server.downloadApp')}
+                </a>
+              </StyledTooltip>
             </div>
-            {bmPlayUri && (
-              <div className="flex flex-col items-center w-full -mt-3">
-                <StyledTooltip label={t('dl.bmTooltip')}>
-                  <button
-                    type="button"
-                    onClick={handleBmPlay}
-                    className="glass-btn w-full h-10 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-white cursor-pointer"
-                  >
-                    <PixelFace size={18} />
-                    {t('server.playBm')}
-                  </button>
-                </StyledTooltip>
-                <div className={`overflow-hidden transition-all duration-300 w-full flex justify-center ${bmHelpOpen ? 'max-h-12 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
-                  <a
-                    href={BM_LAUNCHER_SITE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
-                  >
-                    {t('dl.bmNoLauncher')}
-                  </a>
-                </div>
-              </div>
-            )}
           </div>
         </div>,
         portalTarget,
