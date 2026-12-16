@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getSessionUser } from '@/lib/auth'
 import { isAdmin } from '@/lib/admins'
 import { getSiteStats } from '@/lib/siteStats'
-import { getAppDownloadStats, getDownloadStats, getServerClickStats } from '@/lib/downloadCounter'
+import { getAppDownloadStats, getBmLauncherStats, getDownloadStats, getServerClickStats } from '@/lib/downloadCounter'
 import { getRequestT } from '@/lib/i18n/server'
 import { pluralize } from '@/lib/i18n/pluralize'
 import { intlLocale } from '@/lib/i18n/config'
@@ -259,6 +259,18 @@ export default async function StatsPage() {
     card: t('st.appCard'),
     files: t('st.appFiles'),
   }
+  const bm = getBmLauncherStats()
+  const bmSince = formatSince(bm.since)
+  const bmTiles = [
+    { value: bm.install, label: t('st.bmInstall') },
+    { value: bm.play, label: t('st.bmPlay') },
+    { value: bm.site, label: t('st.bmSite') },
+  ]
+  const bmPlaceLabels = {
+    modal: t('st.bmPlaceModal'),
+    versions: t('st.bmPlaceVersions'),
+    server: t('st.bmPlaceServer'),
+  }
   const tiles = [
     { value: stats.active, label: t('st.active') },
     { value: stats.favorites, label: t('st.favorites') },
@@ -385,6 +397,74 @@ export default async function StatsPage() {
         ) : null}
         <p className="mt-4 text-[11px] leading-snug text-gray-600 dark:text-gray-500">
           {serversSince ? t('st.srvNote', { date: serversSince }) : t('st.srvEmpty')}
+        </p>
+      </Card>
+
+      <Card title={t('st.bmTitle')}>
+        <MiniTiles tiles={bmTiles} />
+        <DaysChart days={bm.days} label={t('st.bmTitle')} />
+        <div className="mt-5">
+          <TypeSplit title={t('st.appPlace')} rows={bm.places} labels={bmPlaceLabels} />
+        </div>
+        {bm.topVersions.filter((row) => row.slug).length > 0 ? (
+          <div className="mt-5">
+            <div className="mb-2 text-xs font-semibold text-gray-400">{t('st.bmVersions')}</div>
+            <ol className="space-y-2">
+              {bm.topVersions
+                .filter((row) => row.slug)
+                .map((row, index) => (
+                  <TopRow
+                    key={row.id}
+                    index={index}
+                    href={`/${row.type}/${row.slug}/version/${row.id}`}
+                    icon={row.icon_url}
+                    title={row.title || row.slug}
+                  >
+                    <span className="inline-flex items-center gap-1" title={t('st.bmInstall')}>
+                      <svg className="h-3 w-3 text-modrinth-green" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
+                        <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      {row.n}
+                    </span>
+                  </TopRow>
+                ))}
+            </ol>
+          </div>
+        ) : null}
+        {bm.topProjects.length > 0 ? (
+          <div className="mt-5">
+            <div className="mb-2 text-xs font-semibold text-gray-400">{t('st.srvTop')}</div>
+            <ol className="space-y-2">
+              {bm.topProjects.map((row, index) => (
+                <TopRow
+                  key={row.id}
+                  index={index}
+                  href={row.type === 'minecraft_java_server' ? `/server/${row.slug || row.id}` : `/project/${row.slug || row.id}`}
+                  icon={row.icon_url}
+                  title={row.title || row.id}
+                >
+                  <span className="inline-flex items-center gap-1" title={t('st.bmInstall')}>
+                    <svg className="h-3 w-3 text-modrinth-green" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden>
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" />
+                    </svg>
+                    {row.install}
+                  </span>
+                  <span className="inline-flex items-center gap-1" title={t('st.bmPlay')}>
+                    <svg className="h-3 w-3 text-sky-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
+                      <path d="m5 3 14 9-14 9z" />
+                    </svg>
+                    {row.play}
+                  </span>
+                  <span className="inline-flex items-center gap-1" title={t('st.bmSite')}>
+                    {row.site}
+                  </span>
+                </TopRow>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+        <p className="mt-4 text-[11px] leading-snug text-gray-600 dark:text-gray-500">
+          {bmSince ? t('st.bmNote', { date: bmSince }) : t('st.bmEmpty')}
         </p>
       </Card>
 

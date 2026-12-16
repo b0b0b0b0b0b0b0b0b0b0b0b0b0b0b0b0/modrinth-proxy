@@ -5,6 +5,7 @@ import { useEffect } from 'react'
 const KINDS = [
   ['data-app-dl', 'app'],
   ['data-server-click', 'server'],
+  ['data-bm-click', 'bm'],
 ]
 
 export default function ClickCounter() {

@@ -917,6 +917,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
                     <button
                       type="button"
                       onClick={handleBmLauncherClick}
+                      data-bm-click={`install:modal:${mod?.id}:${matchingVersion?.id || ''}`}
                       className="glass-btn w-fit flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl font-semibold text-sm text-gray-900 dark:text-white transition-all duration-200 active:scale-[0.98]"
                     >
                       <PixelFace size={18} />
@@ -926,6 +927,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
                   <div className={`overflow-hidden transition-all duration-300 w-full flex justify-center ${showBmHelp ? 'max-h-12 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
                     <a
                       href={BM_LAUNCHER_SITE_URL}
+                      data-bm-click={`site:modal:${mod?.id}:${matchingVersion?.id || ''}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"

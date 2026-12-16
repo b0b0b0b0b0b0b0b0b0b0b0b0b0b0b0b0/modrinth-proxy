@@ -665,6 +665,7 @@ export default function VersionsList({
                                 title: projectTitle,
                               })}
                               onClick={(e) => e.stopPropagation()}
+                              data-bm-click={`install:versions:${version.project_id}:${version.id}`}
                               target="_self"
                               aria-label={t('dl.bmInstallTip')}
                               className="dl-glass shrink-0 w-9 h-9 flex items-center justify-center rounded-full text-modrinth-green transition-all hover:bg-modrinth-green/15"

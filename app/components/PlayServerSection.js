@@ -247,6 +247,7 @@ export default function PlayServerSection({ resource, playersOnline, region, add
                     <button
                       type="button"
                       onClick={handleBmPlay}
+                      data-bm-click={`play:server:${resource.id}:`}
                       className="glass-btn w-full h-10 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold text-white cursor-pointer"
                     >
                       <PixelFace size={18} />
@@ -256,6 +257,7 @@ export default function PlayServerSection({ resource, playersOnline, region, add
                   <div className={`overflow-hidden transition-all duration-300 w-full flex justify-center ${bmHelpOpen ? 'max-h-12 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
                     <a
                       href={BM_LAUNCHER_SITE_URL}
+                      data-bm-click={`site:server:${resource.id}:`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300 hover:underline transition-colors"
