@@ -70,7 +70,6 @@ export default function PlayServerSection({ resource, playersOnline, region, add
     document.body.style.overflow = 'hidden'
 
     return () => {
-      clearInterval(interval)
       document.body.style.overflow = ''
     }
   }, [modalOpen])
