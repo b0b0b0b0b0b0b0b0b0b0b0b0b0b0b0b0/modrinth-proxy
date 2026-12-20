@@ -459,6 +459,7 @@
     "plugins": "Spraudņi"
   },
   "dl": {
+    "retry": "Mēģināt vēlreiz",
     "pickVersion": "Izvēlies versiju",
     "pickLoader": "Izvēlies platformu",
     "version": "Versija",

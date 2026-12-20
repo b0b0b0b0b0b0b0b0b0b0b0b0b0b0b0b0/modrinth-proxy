@@ -613,6 +613,7 @@
     "plugins": "Plugins"
   },
   "dl": {
+    "retry": "Try again",
     "pickVersion": "Select a version",
     "pickLoader": "Select a platform",
     "version": "Version",

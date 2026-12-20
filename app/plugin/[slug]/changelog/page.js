@@ -1,5 +1,5 @@
 import ProjectAccessRestricted from '@/app/components/ProjectAccessRestricted'
-import { getMod, getModVersions, getTeamMembers, getOrganization, isModrinthNotFound } from '@/lib/modrinth'
+import { getMod, getModVersions, getTeamMembers, getOrganization, isModrinthNotFound, slimVersionsForChangelog } from '@/lib/modrinth'
 import { filterModContent, filterTeamMembers, isProjectBlocked, isOrganizationBlocked } from '@/lib/contentFilter'
 import { buildProjectOverviewMetadata, buildProjectGalleryMetadata, buildProjectVersionsMetadata, buildProjectChangelogMetadata, buildProjectNotFoundMetadata, galleryNotFoundMetadata } from '@/lib/projectPageSeo'
 import ResourceSidebarContainer from '@/app/components/ResourceSidebarContainer'
@@ -58,7 +58,7 @@ export default async function PluginChangelogPage(props) {
         <div className="min-w-0">
           <div className="bg-modrinth-dark card-glass rounded-lg overflow-hidden">
             <div className="p-4 md:p-6">
-              <ChangelogVersionEntries versions={versions} slug={slug} contentType="plugin" projectColor={plugin.color} />
+              <ChangelogVersionEntries versions={slimVersionsForChangelog(versions)} slug={slug} contentType="plugin" projectColor={plugin.color} />
             </div>
           </div>
         </div>

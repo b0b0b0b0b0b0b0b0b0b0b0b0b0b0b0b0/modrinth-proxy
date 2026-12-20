@@ -459,6 +459,7 @@
     "plugins": "插件"
   },
   "dl": {
+    "retry": "重试",
     "pickVersion": "选择版本",
     "pickLoader": "选择平台",
     "version": "版本",

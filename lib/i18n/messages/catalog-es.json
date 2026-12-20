@@ -459,6 +459,7 @@
     "plugins": "Plugins"
   },
   "dl": {
+    "retry": "Intentar de nuevo",
     "pickVersion": "Elige una versión",
     "pickLoader": "Elige una plataforma",
     "version": "Versión",

@@ -1,5 +1,5 @@
 import ProjectAccessRestricted from '@/app/components/ProjectAccessRestricted'
-import { getMod, getModVersions, getTeamMembers, getOrganization, isModrinthNotFound } from '@/lib/modrinth'
+import { getMod, getModVersions, getTeamMembers, getOrganization, isModrinthNotFound, slimVersionsForList } from '@/lib/modrinth'
 import { filterModContent, filterTeamMembers, isProjectBlocked, isOrganizationBlocked } from '@/lib/contentFilter'
 import ResourceSidebarContainer from '@/app/components/ResourceSidebarContainer'
 import ContentNavigationWithBanner from '@/app/components/ContentNavigationWithBanner'
@@ -83,7 +83,7 @@ export default async function ModVersionsPage(props) {
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div className="min-w-0">
-          <VersionsList versions={versions} contentType="mod" slug={slug} initialLoader={initialLoader} projectColor={mod.color} projectTitle={mod.title} />
+          <VersionsList versions={slimVersionsForList(versions)} contentType="mod" slug={slug} initialLoader={initialLoader} projectColor={mod.color} projectTitle={mod.title} />
         </div>
         
         <ResourceSidebarContainer resource={mod} organization={organization} teamMembers={teamMembers} contentType="mod" />

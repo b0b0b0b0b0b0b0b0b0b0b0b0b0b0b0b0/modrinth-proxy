@@ -459,6 +459,7 @@
     "plugins": "プラグイン"
   },
   "dl": {
+    "retry": "もう一度試す",
     "pickVersion": "バージョンを選択",
     "pickLoader": "プラットフォームを選択",
     "version": "バージョン",

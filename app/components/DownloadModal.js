@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo, useEffect, useRef } from 'react'
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -16,7 +16,7 @@ import {
 } from '@/lib/contextualVersions'
 import { resolveAlternateProjectFormat } from '@/lib/alternateProjectFormat'
 import { fallbackDependenciesFromSiblings } from '@/lib/dependencies'
-import { getLoaderDisplayName } from '@/lib/loaders'
+import { getLoaderDisplayName, PLUGIN_FAMILY_IDS } from '@/lib/loaders'
 import { resolveModrinthProjectAccent } from '@/lib/modrinth'
 import { downloadZipBundle, downloadFilesSequentially, buildModrinthExtractZipName } from '@/lib/downloadZip'
 import StyledTooltip from './StyledTooltip'
@@ -166,7 +166,32 @@ function pickCompatibleVersionsByChannel(versions) {
     .map(([, version]) => version)
 }
 
-export default function DownloadModal({ mod, versions, contentType = 'mods', muted = false }) {
+const downloadVersionsRequests = new Map()
+
+function loadDownloadVersions(projectId) {
+  if (!downloadVersionsRequests.has(projectId)) {
+    const request = fetch(`/api/download/versions?id=${encodeURIComponent(projectId)}`)
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status))
+        return response.json()
+      })
+      .then((list) => (Array.isArray(list) ? list : []))
+    request.catch(() => downloadVersionsRequests.delete(projectId))
+    downloadVersionsRequests.set(projectId, request)
+  }
+  return downloadVersionsRequests.get(projectId)
+}
+
+function DownloadPickersSkeleton() {
+  return (
+    <div className="space-y-3" aria-hidden="true">
+      <div className="h-11 animate-pulse rounded-xl bg-gray-200/80 dark:bg-[#2e3035]/80" />
+      <div className="h-11 animate-pulse rounded-xl bg-gray-200/80 dark:bg-[#2e3035]/80" />
+    </div>
+  )
+}
+
+export default function DownloadModal({ mod, versions: initialVersions = null, contentType = 'mods', muted = false }) {
   const t = useT()
   const router = useRouter()
   const accent = useMemo(
@@ -177,6 +202,20 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
     ? { backgroundColor: accent.accentHex, color: accent.activeFgHex }
     : undefined
   const [isOpen, setIsOpen] = useState(false)
+  const [versions, setVersions] = useState(initialVersions)
+  const [versionsFailed, setVersionsFailed] = useState(false)
+
+  const ensureVersions = useCallback(() => {
+    if (versions || !mod?.id) return
+    setVersionsFailed(false)
+    loadDownloadVersions(mod.id)
+      .then(setVersions)
+      .catch(() => setVersionsFailed(true))
+  }, [versions, mod?.id])
+
+  useEffect(() => {
+    if (isOpen) ensureVersions()
+  }, [isOpen, ensureVersions])
   const [portalTarget, setPortalTarget] = useState(null)
 
   useEffect(() => {
@@ -220,7 +259,9 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
     return `modrinth://${type}/${mod?.slug}`
   }, [contentType, mod?.slug])
 
-  const showAppSection = contentRoute === 'mod' || contentRoute === 'modpack'
+  const showAppSection =
+    contentRoute !== 'server' &&
+    (contentRoute !== 'plugin' || (mod?.loaders || []).some((loader) => !PLUGIN_FAMILY_IDS.has(loader)))
 
   const bmLauncherType = bmLauncherTypeForRoute(contentRoute)
 
@@ -272,6 +313,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
   }, [contentType])
 
   useEffect(() => {
+    if (isOpen && !versions) return
     if (isOpen) {
       wasOpenedRef.current = true
       setShowLauncherHelp(false)
@@ -328,7 +370,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
       isInitialUrlSyncRef.current = false
       setOpenPicker(null)
     }
-  }, [isOpen, contextualVersions, contentType])
+  }, [isOpen, versions, contextualVersions, contentType])
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -782,6 +824,8 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
         <button
           type="button"
           onClick={() => setIsOpen(true)}
+          onPointerEnter={ensureVersions}
+          onFocus={ensureVersions}
           data-download-modal
           className={`modrinth-download-button w-full lg:w-auto text-base${
             muted ? ' modrinth-download-button--muted' : ''
@@ -944,6 +988,19 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
                   <div className="flex h-[2px] w-full rounded-2xl bg-gray-200 dark:bg-gray-800"></div>
                 </div>
               )}
+              {!versions ? (
+                versionsFailed ? (
+                  <button
+                    type="button"
+                    onClick={ensureVersions}
+                    className="w-full rounded-xl bg-gray-200/80 px-4 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-300 dark:bg-[#2e3035]/80 dark:text-gray-300 dark:hover:bg-[#3a3d43]"
+                  >
+                    {t('dl.retry')}
+                  </button>
+                ) : (
+                  <DownloadPickersSkeleton />
+                )
+              ) : (
               <DownloadModalPickers
                 selectedMcVersion={selectedMcVersion}
                 selectedLoader={selectedLoader}
@@ -971,6 +1028,7 @@ export default function DownloadModal({ mod, versions, contentType = 'mods', mut
                 bookmarkAnimation={bookmarkAnimation}
                 noBookmarkAnimation={noBookmarkAnimation}
               />
+              )}
 
               {matchingVersions.length > 0 && selectedMcVersion && selectedLoader && (
                 <DownloadCompatibleVersions

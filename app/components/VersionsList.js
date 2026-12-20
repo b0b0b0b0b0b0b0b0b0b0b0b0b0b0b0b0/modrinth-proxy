@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { compressVersionRanges, formatFileSize, resolveModrinthProjectAccent, VERSION_ENV_GROUPS, versionEnvironmentGroup } from '@/lib/modrinth'
+import { compressVersionRanges, formatFileSize, modrinthFileUrl, resolveModrinthProjectAccent, VERSION_ENV_GROUPS, versionEnvironmentGroup } from '@/lib/modrinth'
 import { versionChannelLetterRingClass } from '@/lib/versionChannelStyles'
 import { compareMinecraftVersionsDesc, versionsForCompressedRange } from '@/lib/minecraftVersionSort'
 import {
@@ -693,7 +693,7 @@ export default function VersionsList({
                             }
                           >
                             <a
-                              href={primaryFile.url}
+                              href={modrinthFileUrl(version, primaryFile)}
                               download
                               onClick={(e) => e.stopPropagation()}
                               className={`dl-glass relative z-10 shrink-0 w-9 h-9 flex items-center justify-center rounded-full transition-all group/btn max-[390px]:mx-auto sm:mx-0 ${

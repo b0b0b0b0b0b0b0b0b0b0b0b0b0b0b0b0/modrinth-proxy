@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import CatalogReturnButton from './CatalogReturnButton'
-import { formatDownloads, resolveModrinthProjectAccent, pruneVersionsForDownloadPicker, slimVersionsForHeader } from '@/lib/modrinth'
+import { formatDownloads, resolveModrinthProjectAccent } from '@/lib/modrinth'
 import { ACTIVITY_DAYS } from '@/lib/projectActivity'
 import { filterAvatar } from '@/lib/contentFilter'
 import { CATEGORIES } from '@/lib/categories'
@@ -47,7 +47,6 @@ export default async function ResourceHeader({ resource, contentType, versions =
     .filter((date) => date && new Date(date).getTime() >= activityCutoff)
     .map((date) => ({ date_published: date }))
 
-  const downloadVersions = slimVersionsForHeader(pruneVersionsForDownloadPicker(safeVersions))
 
   const contentTypeRoute = CONTENT_TYPE_ROUTES[contentType] || contentType
   const contentTypeName = t(`nav.${contentTypeRoute}`) || t('project.resources')
@@ -229,7 +228,7 @@ export default async function ResourceHeader({ resource, contentType, versions =
                       <div className="flex items-center gap-2">
                         <ProjectFavoriteButton projectId={resource.id} className="max-lg:hidden" />
                         <ProjectSaveButton projectId={resource.id} className="max-lg:hidden" />
-                        <DownloadModal mod={resource} versions={downloadVersions} contentType={contentTypeRoute} muted={mutedDownload} />
+                        <DownloadModal mod={resource} contentType={contentTypeRoute} muted={mutedDownload} />
                       </div>
                       <DownloadPromoConnector className="max-lg:hidden pb-px" />
                     </div>
@@ -237,7 +236,7 @@ export default async function ResourceHeader({ resource, contentType, versions =
                     <div className="flex items-center gap-2">
                       <ProjectFavoriteButton projectId={resource.id} className="max-lg:hidden" />
                       <ProjectSaveButton projectId={resource.id} className="max-lg:hidden" />
-                      <DownloadModal mod={resource} versions={downloadVersions} contentType={contentTypeRoute} muted={mutedDownload} />
+                      <DownloadModal mod={resource} contentType={contentTypeRoute} muted={mutedDownload} />
                     </div>
                   )}
 
