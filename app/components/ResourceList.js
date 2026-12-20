@@ -110,7 +110,7 @@ export default function ResourceList({ resources, type = 'mod', isProfile = fals
   const isGrid = activeLayout === 'grid'
 
   const listClass = isGrid ? 'grid grid-cols-1 gap-4 sm:grid-cols-2' : 'space-y-3'
-  const skeletonCount = isGrid ? 6 : 10
+  const skeletonCount = Math.max(1, Math.min(resources.length, isGrid ? 4 : 5))
 
   if (showSkeleton) {
     return (

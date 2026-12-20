@@ -13,6 +13,7 @@ import CatalogPagination from '@/app/components/CatalogPagination'
 import LayoutToggle from '@/app/components/LayoutToggle'
 import ResourceList from '@/app/components/ResourceList'
 import ReloadButton from '@/app/components/ReloadButton'
+import CatalogCourier from '@/app/components/CatalogCourier'
 import SearchInput from '@/app/components/SearchInput'
 import CatalogSearchBlockedNote from '@/app/components/CatalogSearchBlockedNote'
 import SearchLayoutCorrectionNote from '@/app/components/SearchLayoutCorrectionNote'
@@ -235,16 +236,18 @@ export default async function ShadersPage(props) {
           </div>
 
       {error ? (
-        <div className="text-center py-16">
-          <div className="max-w-md mx-auto">
-            <svg className="w-16 h-16 mx-auto text-orange-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <h2 className="text-xl font-bold text-white mb-2">{ui.fail}</h2>
-            <p className="text-gray-400 mb-6">{ui.retry}</p>
-            <ReloadButton />
+        <CatalogCourier url={error?.modrinthUrl} catalog="shaders">
+          <div className="text-center py-16">
+            <div className="max-w-md mx-auto">
+              <svg className="w-16 h-16 mx-auto text-orange-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h2 className="text-xl font-bold text-white mb-2">{ui.fail}</h2>
+              <p className="text-gray-400 mb-6">{ui.retry}</p>
+              <ReloadButton />
+            </div>
           </div>
-        </div>
+        </CatalogCourier>
       ) : data && data.hits.length === 0 ? (
         <>
           <CatalogSearchAlternatives
