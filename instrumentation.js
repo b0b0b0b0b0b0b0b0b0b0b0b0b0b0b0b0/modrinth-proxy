@@ -3,6 +3,10 @@ export async function register() {
     const { watchModrinthTraffic } = await import('./lib/modrinthTraffic')
     watchModrinthTraffic()
     await import('./lib/courierStore')
+    const { keepBigResponse, readBigResponse, readNewestBigResponse } = await import('./lib/bigResponseCache')
+    globalThis.__keepBigResponse = keepBigResponse
+    globalThis.__readBigResponse = readBigResponse
+    globalThis.__readNewestBigResponse = readNewestBigResponse
     const { knownProjectStamp, noteProjectStamp } = await import('./lib/versionWatch')
     globalThis.__noteProjectStamp = noteProjectStamp
     globalThis.__knownProjectStamp = knownProjectStamp

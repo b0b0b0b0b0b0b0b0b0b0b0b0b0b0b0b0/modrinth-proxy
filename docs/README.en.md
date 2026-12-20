@@ -296,4 +296,35 @@ API requests are cached via Next.js's built-in system (`revalidate`):
 
 ### Handling 429 (rate limit)
 
-All server requests to `api.modrinth.com` go through `ModrinthRouter` (`lib/modrinthRouter.js`, hooked in via `watchModrinthTraffic`). Normally they go straight to Modrinth. `ModrinthBudget` watches the limit: if there were 250 requests in the last minute, if a fresh `x-ratelimit-remaining` header shows 50 or less, or a 429 arrives, `RouteSwitch` moves GET requests to `/v2/` onto the MCIM mirror (`mod.mcimirror.top/modrinth/v2/…`, the `ModrinthMirror` class in `lib/modrinthMirror.js`) for 3 minutes (extended while the load stays high). If the mirror is silent for more than 2 seconds and the limit isn't exhausted yet, Modrinth is queried in parallel and the first good response wins. If the limit is exhausted (a 429 or 5 or fewer requests left) and the mirror didn't help, the router answers 429 right away without spending a request. Mirror copies older than two days are discarded (`MirrorTrust`), with two exceptions: individual versions (`/v2/version/…`, `/v2/versions`) barely change and are accepted at any age, and a project's version list is accepted if it has exactly as many versions as the `?v=` tag from fresh project data says; its service fields are stripped, versions are sorted newest first, responses are kept in memory for 15 minutes (up to 64 MB), and on errors the mirror is temporarily disabled. `MODRINTH_MIRROR=off` disables the mirror. Switches, mirror responses and misses are visible at `/st`. On a 429 the server returns the last successful copy of the project from the in-memory cache. If there's no copy, an error boundary kicks in: the page fetches the project and version data directly from the public Modrinth API (CORS is allowed), passes it to `/api/courier`, the server validates it, runs it through the filters and renders the page as usual. Such data is tied to a single visitor's session and to that project's page, lives for 2 minutes and never gets into the shared cache or the database. If that fails too, a waiting page with auto-retry is shown.
+All server requests to `api.modrinth.com` go through `ModrinthRouter` (`lib/modrinthRouter.js`, hooked in via `watchModrinthTraffic`). Normally they go straight to Modrinth.
+
+**When we switch to the mirror.** `ModrinthBudget` watches the limit and turns on `RouteSwitch` if:
+
+- there were 250 requests in the last minute;
+- a fresh `x-ratelimit-remaining` header shows 50 or less;
+- a 429 arrives.
+
+GET requests to `/v2/` then go to the MCIM mirror (`mod.mcimirror.top/modrinth/v2/…`, the `ModrinthMirror` class in `lib/modrinthMirror.js`) for 3 minutes, extended while the load stays high.
+
+**How the mirror works:**
+
+- Silent for more than 2 seconds and the limit isn't exhausted → Modrinth is queried in parallel, the first good response wins.
+- Limit exhausted (a 429 or 5 or fewer requests left) and the mirror didn't help → the router answers 429 right away without spending a request.
+- Responses are kept in memory for 15 minutes (up to 64 MB).
+- On errors the mirror is temporarily disabled.
+- `MODRINTH_MIRROR=off` disables it entirely.
+- Switches, mirror responses and misses are visible at `/st`.
+
+**Which mirror copies we trust** (`MirrorTrust`):
+
+- Normally — no older than two days.
+- Individual versions (`/v2/version/…`, `/v2/versions`) — any age, they barely change.
+- A project's version list — if it has exactly as many versions as the `?v=` tag from fresh project data says. Service fields are stripped, versions are sorted newest first.
+
+**Large version lists.** Next.js doesn't put responses over 2 MB into its cache (by its own count, that's ~1.5 MB of JSON). Such lists are saved as files in `data/modrinth-big-cache` (`lib/bigResponseCache.js`) and served from there until the project's `?v=` tag changes. If Modrinth is unavailable, the last saved list is served. Files older than 7 days are removed.
+
+**If it's still a 429:**
+
+1. The server returns the last successful copy of the project from the in-memory cache.
+2. No copy → an error boundary kicks in. The page fetches the project and version data directly from the public Modrinth API (CORS is allowed) and passes it to `/api/courier`. The server validates it, runs it through the filters and renders the page as usual. This data is tied to a single visitor's session and to that project's page, lives for 2 minutes and never gets into the shared cache or the database.
+3. That fails too → a waiting page with auto-retry.
