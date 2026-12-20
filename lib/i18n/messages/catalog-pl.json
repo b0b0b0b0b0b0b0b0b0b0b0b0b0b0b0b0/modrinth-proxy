@@ -55,7 +55,24 @@
       "both": "Klient i serwer",
       "clientOrServer": "Klient albo serwer",
       "singleplayer": "Singleplayer"
-    }
+    },
+    "more": "Więcej",
+    "less": "Mniej",
+    "nMore": "Jeszcze {n}",
+    "osiLicense": "Licencja zatwierdzona przez OSI",
+    "projectDetails": "Szczegóły projektu",
+    "disclosures": "Oznaczenia",
+    "advancedShort": "Zaawansowane",
+    "additionalFiles": "Dodatkowe pliki",
+    "fileType": {
+      "sources-jar": "JAR ze źródłami",
+      "dev-jar": "JAR deweloperski",
+      "javadoc-jar": "JAR z Javadoc",
+      "signature": "Plik podpisu",
+      "required-resource-pack": "Wymagana paczka zasobów",
+      "optional-resource-pack": "Opcjonalna paczka zasobów"
+    },
+    "shaderVersionHint": "Starsze shadery zwykle działają w nowych wersjach prawie bez problemów."
   },
   "sort": {
     "relevance": "Trafność",
@@ -435,7 +452,11 @@
     "paid": "Zawiera płatne funkcje",
     "epilepsy": "Ostrzeżenie o światłoczułości",
     "systems": "Łączy się z zewnętrznymi systemami",
-    "derivative": "Dzieło pochodne na podstawie:"
+    "derivative": "Dzieło pochodne na podstawie:",
+    "persistHint": "Wykluczenia są zapamiętywane między wizytami. Link z cudzymi filtrami je zastąpi.",
+    "mods": "Mody",
+    "datapacks": "Datapacki",
+    "plugins": "Pluginy"
   },
   "dl": {
     "pickVersion": "Wybierz wersję",
@@ -683,6 +704,7 @@
     "roleplay": "Roleplay",
     "creator-community": "Społeczność twórców",
     "competitive": "Competitive",
-    "technical": "Techniczne"
+    "technical": "Techniczne",
+    "512x+": "512x lub więcej"
   }
 }

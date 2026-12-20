@@ -55,7 +55,24 @@
       "both": "Клієнт і сервер",
       "clientOrServer": "Клієнт або сервер",
       "singleplayer": "Одиночна гра"
-    }
+    },
+    "more": "Ще",
+    "less": "Сховати",
+    "nMore": "Ще {n}",
+    "osiLicense": "Ліцензія OSI",
+    "projectDetails": "Про проєкт",
+    "disclosures": "Позначки автора",
+    "advancedShort": "Додатково",
+    "additionalFiles": "Дод. файли",
+    "fileType": {
+      "sources-jar": "JAR з вихідним кодом",
+      "dev-jar": "JAR для розробки",
+      "javadoc-jar": "JAR з Javadoc",
+      "signature": "Файл підпису",
+      "required-resource-pack": "Обовʼязковий ресурспак",
+      "optional-resource-pack": "Необовʼязковий ресурспак"
+    },
+    "shaderVersionHint": "Зазвичай старі шейдери працюють у нових версіях майже без проблем."
   },
   "sort": {
     "relevance": "Відповідність",
@@ -435,7 +452,11 @@
     "paid": "Містить платні функції",
     "epilepsy": "Попередження про світлочутливість",
     "systems": "Взаємодіє із зовнішніми системами",
-    "derivative": "Похідна робота на основі:"
+    "derivative": "Похідна робота на основі:",
+    "persistHint": "Виключення зберігаються між візитами. Чуже посилання з фільтрами замінить їх.",
+    "mods": "Моди",
+    "datapacks": "Датапаки",
+    "plugins": "Плагіни"
   },
   "dl": {
     "pickVersion": "Обери версію",
@@ -683,6 +704,7 @@
     "roleplay": "Рольова гра",
     "creator-community": "Спільнота творців",
     "competitive": "Змагальний",
-    "technical": "Технічний"
+    "technical": "Технічний",
+    "512x+": "512x і більше"
   }
 }

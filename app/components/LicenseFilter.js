@@ -4,11 +4,15 @@ import { useEffect } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import {
   appendOpenSourceParams,
+  fileTypesForCatalog,
+  parseFileTypes,
   parseOpenSourceFilter,
+  replaceFileTypeParams,
   saveStoredOpenSource,
 } from '@/lib/openSourceFilter'
 import { useT } from './I18nProvider'
 import { useCatalogFilterOpen } from './CatalogFilterSection'
+import { DropdownChip, FilterChip } from './FilterChips'
 
 function Chevron({ open }) {
   return (
@@ -35,12 +39,10 @@ function CheckIcon() {
   )
 }
 
-export default function LicenseFilter() {
-  const t = useT()
+function useOpenSourceState() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const [open, toggleOpen] = useCatalogFilterOpen('license')
   const state = parseOpenSourceFilter(searchParams)
 
   useEffect(() => {
@@ -52,10 +54,86 @@ export default function LicenseFilter() {
     params.delete('l')
     params.delete('page')
     appendOpenSourceParams(params, next, pathname)
+    replaceFileTypeParams(params, parseFileTypes(searchParams))
     saveStoredOpenSource(next)
     const qs = params.toString()
     router.push(qs ? `${pathname}?${qs}` : pathname)
   }
+
+  return [state, applyState]
+}
+
+function FilePlusIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" className="h-4 w-4">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4M9 15h6M12 18v-6" />
+    </svg>
+  )
+}
+
+export function AdditionalFilesChip() {
+  const t = useT()
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const available = fileTypesForCatalog(pathname)
+  if (!available.length) return null
+  const selected = parseFileTypes(searchParams).filter((id) => available.includes(id))
+  const all = selected.length === available.length
+
+  const apply = (ids) => {
+    const params = new URLSearchParams(searchParams.toString())
+    params.delete('page')
+    replaceFileTypeParams(params, ids)
+    const qs = params.toString()
+    router.push(qs ? `${pathname}?${qs}` : pathname)
+  }
+
+  return (
+    <DropdownChip
+      include
+      icon={<FilePlusIcon />}
+      label={t('filter.additionalFiles')}
+      active={all}
+      onToggle={() => apply(all ? [] : available)}
+      options={available.map((id) => ({
+        id,
+        label: t(`filter.fileType.${id}`),
+        active: selected.includes(id),
+        onToggle: () => apply(selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]),
+      }))}
+    />
+  )
+}
+
+function ScaleIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" className="h-4 w-4">
+      <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+    </svg>
+  )
+}
+
+export function LicenseChip() {
+  const t = useT()
+  const [state, applyState] = useOpenSourceState()
+  return (
+    <FilterChip
+      icon={<ScaleIcon />}
+      label={t('filter.osiLicense')}
+      selected={state === 'selected'}
+      excluded={state === 'excluded'}
+      onInclude={() => applyState(state === 'selected' ? 'none' : 'selected')}
+      onExclude={() => applyState(state === 'excluded' ? 'none' : 'excluded')}
+    />
+  )
+}
+
+export default function LicenseFilter() {
+  const t = useT()
+  const [open, toggleOpen] = useCatalogFilterOpen('license')
+  const [state, applyState] = useOpenSourceState()
 
   return (
     <div data-filter-section="license" className="overflow-hidden rounded-xl card-glass bg-modrinth-dark">

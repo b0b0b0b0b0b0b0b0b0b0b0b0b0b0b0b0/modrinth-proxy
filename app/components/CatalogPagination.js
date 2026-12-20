@@ -10,9 +10,21 @@ import { buildCatalogPageUrl, getPaginationItems } from '@/lib/pagination'
 
 const buttonBase =
   'glass-btn inline-flex h-10 min-w-10 items-center justify-center rounded-lg px-3 text-sm font-semibold'
+const compactBase =
+  'inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 text-sm font-semibold transition-colors'
 
-const PageLink = forwardRef(function PageLink({ target, go, label, children, ...rest }, ref) {
-  const className = `${buttonBase} text-gray-300 hover:text-white`
+function ChevronIcon({ left = false }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" className="h-5 w-5">
+      <path d={left ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
+    </svg>
+  )
+}
+
+const PageLink = forwardRef(function PageLink({ target, go, label, children, compact = false, ...rest }, ref) {
+  const className = compact
+    ? `${compactBase} text-gray-300 hover:bg-white/5 hover:text-white`
+    : `${buttonBase} text-gray-300 hover:text-white`
   if (go.href) {
     return (
       <Link ref={ref} {...rest} href={go.href(target)} aria-label={label} className={className}>
@@ -37,17 +49,18 @@ const PageLink = forwardRef(function PageLink({ target, go, label, children, ...
   )
 })
 
-function NavLink({ target, go, label, children }) {
+function NavLink({ target, go, label, children, compact = false }) {
   return (
     <StyledTooltip label={label}>
-      <PageLink target={target} go={go} label={label}>
+      <PageLink target={target} go={go} label={label} compact={compact}>
         {children}
       </PageLink>
     </StyledTooltip>
   )
 }
 
-function EditableCurrentPage({ page, totalPages, go, t }) {
+function EditableCurrentPage({ page, totalPages, go, t, compact = false }) {
+  const base = compact ? `${compactBase} bg-modrinth-green/20` : `${buttonBase} glass-btn--active`
   const [editing, setEditing] = useState(false)
   const [value, setValue] = useState(String(page))
   const inputRef = useRef(null)
@@ -101,7 +114,7 @@ function EditableCurrentPage({ page, totalPages, go, t }) {
           }
         }}
         onBlur={cancel}
-        className={`${buttonBase} glass-btn--active w-18 text-center text-modrinth-green-light outline-hidden`}
+        className={`${base} w-16 text-center text-modrinth-green-light outline-hidden`}
         aria-label={t('catalog.pager.enterPage')}
       />
     )
@@ -113,7 +126,7 @@ function EditableCurrentPage({ page, totalPages, go, t }) {
         type="button"
         onClick={() => setEditing(true)}
         aria-current="page"
-        className={`${buttonBase} glass-btn--active cursor-text text-modrinth-green-light`}
+        className={`${base} cursor-text text-modrinth-green-light`}
       >
         {page}
       </button>
@@ -128,19 +141,52 @@ export default function CatalogPagination({
   searchParams,
   onPageChange,
   className = '',
+  compact = false,
 }) {
   const { t, locale } = useI18n()
   const router = useRouter()
   if (totalPages <= 1) return null
 
   const nf = intlLocale(locale)
-  const items = getPaginationItems(page, totalPages, { siblings: 2, boundaries: 1 })
+  const items = getPaginationItems(page, totalPages, { siblings: compact ? 1 : 2, boundaries: 1 })
   const go = onPageChange
     ? { select: onPageChange }
     : {
         href: (targetPage) => buildCatalogPageUrl(pathname, searchParams, targetPage),
         select: (targetPage) => router.push(buildCatalogPageUrl(pathname, searchParams, targetPage)),
       }
+
+  if (compact) {
+    return (
+      <nav aria-label={t('catalog.pager.nav')} className={`flex items-center gap-1 ${className}`.trim()}>
+        {page > 1 && (
+          <NavLink target={page - 1} go={go} label={t('catalog.pager.prev')} compact>
+            <ChevronIcon left />
+          </NavLink>
+        )}
+        {items.map((item) =>
+          item.type === 'ellipsis' ? (
+            <span key={item.key} aria-hidden="true" className="inline-flex h-9 min-w-6 items-center justify-center text-gray-500">
+              ···
+            </span>
+          ) : item.page === page ? (
+            <EditableCurrentPage key={item.key} page={page} totalPages={totalPages} go={go} t={t} compact />
+          ) : (
+            <StyledTooltip key={item.key} label={t('catalog.pager.pageN', { n: item.page.toLocaleString(nf) })}>
+              <PageLink target={item.page} go={go} compact>
+                {item.page}
+              </PageLink>
+            </StyledTooltip>
+          )
+        )}
+        {page < totalPages && (
+          <NavLink target={page + 1} go={go} label={t('catalog.pager.nextAria')} compact>
+            <ChevronIcon />
+          </NavLink>
+        )}
+      </nav>
+    )
+  }
 
   return (
     <nav

@@ -55,7 +55,24 @@
       "both": "Клиентъ и дворъ",
       "clientOrServer": "Клиентъ или дворъ",
       "singleplayer": "Игра въ одинъ"
-    }
+    },
+    "more": "Ещё",
+    "less": "Съкрыти",
+    "nMore": "Ещё {n}",
+    "osiLicense": "Грамота OSI",
+    "projectDetails": "О дѣлѣ",
+    "disclosures": "Помѣты творьца",
+    "advancedShort": "Иное",
+    "additionalFiles": "Иныя свитки",
+    "fileType": {
+      "sources-jar": "JAR съ исходнымъ писаниемъ",
+      "dev-jar": "JAR для дѣлателей",
+      "javadoc-jar": "JAR съ Javadoc",
+      "signature": "Свитокъ печати",
+      "required-resource-pack": "Надобный ресурспакъ",
+      "optional-resource-pack": "Ненадобный ресурспакъ"
+    },
+    "shaderVersionHint": "Обычно ветхыя шейдеры въ новыхъ изводахъ работаютъ почти безъ бѣды."
   },
   "sort": {
     "relevance": "По дѣлу",
@@ -435,7 +452,11 @@
     "paid": "Содержитъ платные нравы",
     "epilepsy": "Остереженіе о вспышкахъ противъ глаза",
     "systems": "Сносится съ чужими станками",
-    "derivative": "Переложеніе на основѣ:"
+    "derivative": "Переложеніе на основѣ:",
+    "persistHint": "Изъятия хранятся межю посѣщении. Чюжая ссылка съ ситы замѣнитъ я.",
+    "mods": "Прибавки",
+    "datapacks": "Свитки",
+    "plugins": "Приклады"
   },
   "dl": {
     "pickVersion": "Выберите годъ",
@@ -683,6 +704,7 @@
     "roleplay": "Личины",
     "creator-community": "Цѣхъ сочинителей",
     "competitive": "Поединки",
-    "technical": "Мастерскія"
+    "technical": "Мастерскія",
+    "512x+": "512x и больши"
   }
 }

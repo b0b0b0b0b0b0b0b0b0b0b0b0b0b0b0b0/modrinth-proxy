@@ -17,6 +17,7 @@ import CatalogEmptyResults from '@/app/components/CatalogEmptyResults'
 import CatalogSearchAlternatives from '@/app/components/CatalogSearchAlternatives'
 import { findCatalogSearchAlternatives } from '@/lib/catalogCrossSearch'
 import CatalogPagination from '@/app/components/CatalogPagination'
+import LayoutToggle from '@/app/components/LayoutToggle'
 import ResourceList from '@/app/components/ResourceList'
 import { parseVersionParams, appendVersionParams, versionFacets } from '@/lib/catalogVersionParams'
 import { appendNegatedFacets } from '@/lib/catalogFacetParams'
@@ -187,7 +188,7 @@ export default async function ModsPage(props) {
             <SearchLayoutCorrectionNote correction={layoutCorrection} />
             
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SortDropdown 
                   currentSort={sortBy} 
                   query={query} 
@@ -195,6 +196,17 @@ export default async function ModsPage(props) {
                   categoryPath="discover/mods"
                   searchParams={searchParams}
                 />
+                <LayoutToggle catalog="mods" />
+                {!error && data?.hits?.length > 0 && (
+                  <CatalogPagination
+                    compact
+                    page={page}
+                    totalPages={totalPages}
+                    pathname="/discover/mods"
+                    searchParams={searchParams}
+                    className="ml-auto"
+                  />
+                )}
               </div>
               <ActiveFilters categoryPath="discover/mods" dependencies={dependencies} />
             </div>
@@ -235,14 +247,6 @@ export default async function ModsPage(props) {
         </>
       ) : (
         <>
-          <CatalogPagination
-            page={page}
-            totalPages={totalPages}
-            pathname="/discover/mods"
-            searchParams={searchParams}
-            className="mb-6"
-          />
-
           <ResourceList resources={data.hits} type="mod" />
 
           <CatalogPagination
@@ -250,7 +254,8 @@ export default async function ModsPage(props) {
             totalPages={totalPages}
             pathname="/discover/mods"
             searchParams={searchParams}
-            className="mt-8"
+            compact
+            className="mt-6 justify-end"
           />
         </>
       )}

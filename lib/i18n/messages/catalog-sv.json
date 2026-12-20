@@ -55,7 +55,24 @@
       "both": "Klient och server",
       "clientOrServer": "Klient eller server",
       "singleplayer": "Singleplayer"
-    }
+    },
+    "more": "Mer",
+    "less": "Mindre",
+    "nMore": "{n} till",
+    "osiLicense": "OSI-godkänd licens",
+    "projectDetails": "Projektdetaljer",
+    "disclosures": "Upplysningar",
+    "advancedShort": "Avancerat",
+    "additionalFiles": "Extra filer",
+    "fileType": {
+      "sources-jar": "Källkods-JAR",
+      "dev-jar": "Utvecklar-JAR",
+      "javadoc-jar": "Javadoc-JAR",
+      "signature": "Signaturfil",
+      "required-resource-pack": "Obligatoriskt resurspaket",
+      "optional-resource-pack": "Valfritt resurspaket"
+    },
+    "shaderVersionHint": "Äldre shaders fungerar oftast i nyare versioner nästan utan problem."
   },
   "sort": {
     "relevance": "Relevans",
@@ -435,7 +452,11 @@
     "paid": "Innehåller betalfunktioner",
     "epilepsy": "Varning för ljuskänslighet",
     "systems": "Interagerar med externa system",
-    "derivative": "Derivatverk baserat på:"
+    "derivative": "Derivatverk baserat på:",
+    "persistHint": "Uteslutningar sparas mellan besök. En länk med någon annans filter ersätter dem.",
+    "mods": "Mods",
+    "datapacks": "Datapaket",
+    "plugins": "Plugins"
   },
   "dl": {
     "pickVersion": "Välj en version",
@@ -683,6 +704,7 @@
     "roleplay": "Rollspel",
     "creator-community": "Skaparcommunity",
     "competitive": "Tävling",
-    "technical": "Teknisk"
+    "technical": "Teknisk",
+    "512x+": "512x eller mer"
   }
 }

@@ -55,7 +55,24 @@
       "both": "客户端与服务端",
       "clientOrServer": "客户端或服务端",
       "singleplayer": "单人"
-    }
+    },
+    "more": "更多",
+    "less": "收起",
+    "nMore": "还有 {n} 个",
+    "osiLicense": "OSI 认可许可证",
+    "projectDetails": "项目详情",
+    "disclosures": "披露信息",
+    "advancedShort": "高级",
+    "additionalFiles": "附加文件",
+    "fileType": {
+      "sources-jar": "源代码 JAR",
+      "dev-jar": "开发 JAR",
+      "javadoc-jar": "Javadoc JAR",
+      "signature": "签名文件",
+      "required-resource-pack": "必需资源包",
+      "optional-resource-pack": "可选资源包"
+    },
+    "shaderVersionHint": "旧版光影通常也能在新版本中几乎无问题地运行。"
   },
   "sort": {
     "relevance": "相关度",
@@ -435,7 +452,11 @@
     "paid": "包含付费功能",
     "epilepsy": "光敏警告",
     "systems": "与外部系统交互",
-    "derivative": "衍生作品基于："
+    "derivative": "衍生作品基于：",
+    "persistHint": "排除项会在多次访问间保留。打开带有他人筛选条件的链接会替换它们。",
+    "mods": "模组",
+    "datapacks": "数据包",
+    "plugins": "插件"
   },
   "dl": {
     "pickVersion": "选择版本",
@@ -683,6 +704,7 @@
     "roleplay": "角色扮演",
     "creator-community": "创作者社区",
     "competitive": "竞技",
-    "technical": "技术"
+    "technical": "技术",
+    "512x+": "512x 及以上"
   }
 }

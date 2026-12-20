@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { DEPENDENCY_TYPES, parseDependentOptions, replaceDependentParams } from '@/lib/dependentsFilter'
 import { useT } from './I18nProvider'
 import { useCatalogFilterOpen } from './CatalogFilterSection'
+import { FilterGroup } from './FilterChips'
 
 const SEARCH_DELAY_MS = 350
 const MIN_QUERY_LENGTH = 2
@@ -288,7 +289,7 @@ function useProjectInfo(ids) {
   return { projects, remember: (hit) => setProjects((current) => ({ ...current, [hit.id]: hit })) }
 }
 
-export default function DependencyFilter() {
+export default function DependencyFilter({ bare = false }) {
   const t = useT()
   const router = useRouter()
   const pathname = usePathname()
@@ -313,6 +314,67 @@ export default function DependencyFilter() {
   const selected = options[0]
   const selectedProject = selected ? projects[selected.id] : null
 
+  const multiBody = (
+    <>
+      {options.length === 0 && (
+        <ProjectSearch placeholder={t('filter.dep.searchContent')} excludeIds={[]} onSelect={add} />
+      )}
+      {options.length > 0 && (
+        <div className="flex flex-col gap-1">
+          {options.map(({ id }) => {
+            const project = projects[id]
+            return (
+              <div key={id} className="group flex min-w-0 items-center gap-2 rounded-xl px-1 py-1">
+                <ProjectIcon project={project} className="h-6 w-6 rounded-md" />
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">{project?.title ?? id}</span>
+                <button
+                  type="button"
+                  aria-label={t('filter.dep.remove', { name: project?.title ?? id })}
+                  title={t('filter.dep.remove', { name: project?.title ?? id })}
+                  onClick={() => remove(id)}
+                  className="rounded-lg p-1.5 text-gray-500 transition-all hover:bg-gray-800 hover:text-white [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                >
+                  <XIcon />
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </>
+  )
+
+  if (bare && multi) {
+    return <FilterGroup title={t('filter.dep.includedTitle')}>{multiBody}</FilterGroup>
+  }
+
+  if (bare && !multi) {
+    return (
+      <FilterGroup title={t('filter.dep.title')}>
+        {selected ? (
+          <div className="flex items-center gap-2 rounded-xl bg-gray-800/60 p-2.5">
+            <ProjectIcon project={selectedProject} className="h-10 w-10 rounded-xl" />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-sm font-bold text-white">{selectedProject?.title ?? selected.id}</div>
+              <DependencyTypePicker types={selected.types} onCommit={(types) => setTypes(selected.id, types)} />
+            </div>
+            <button
+              type="button"
+              aria-label={t('filter.dep.clear')}
+              title={t('filter.dep.clear')}
+              onClick={() => remove(selected.id)}
+              className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-700 hover:text-white active:scale-[0.97]"
+            >
+              <XIcon className="h-5 w-5" />
+            </button>
+          </div>
+        ) : (
+          <ProjectSearch placeholder={t('filter.dep.searchProject')} excludeIds={[]} onSelect={add} />
+        )}
+      </FilterGroup>
+    )
+  }
+
   return (
     <div data-filter-section="dependency" className="rounded-xl card-glass bg-modrinth-dark">
       <button
@@ -329,33 +391,7 @@ export default function DependencyFilter() {
       {open && (
         <div className="filter-section-body px-3 pb-3 flex flex-col gap-3">
           {multi ? (
-            <>
-              {options.length === 0 && (
-                <ProjectSearch placeholder={t('filter.dep.searchContent')} excludeIds={[]} onSelect={add} />
-              )}
-              {options.length > 0 && (
-                <div className="flex flex-col gap-1">
-                  {options.map(({ id }) => {
-                    const project = projects[id]
-                    return (
-                      <div key={id} className="group flex min-w-0 items-center gap-2 rounded-xl px-1 py-1">
-                        <ProjectIcon project={project} className="h-6 w-6 rounded-md" />
-                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">{project?.title ?? id}</span>
-                        <button
-                          type="button"
-                          aria-label={t('filter.dep.remove', { name: project?.title ?? id })}
-                          title={t('filter.dep.remove', { name: project?.title ?? id })}
-                          onClick={() => remove(id)}
-                          className="rounded-lg p-1.5 text-gray-500 transition-all hover:bg-gray-800 hover:text-white [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
-                        >
-                          <XIcon />
-                        </button>
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-            </>
+            multiBody
           ) : selected ? (
             <div className="flex items-center gap-2 rounded-xl bg-gray-800/60 p-2.5">
               <ProjectIcon project={selectedProject} className="h-12 w-12 rounded-xl" />

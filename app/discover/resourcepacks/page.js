@@ -10,6 +10,7 @@ import MobileMenu from '@/app/resourcepacks/MobileMenu'
 import SortDropdown from '@/app/components/SortDropdown'
 import ActiveFilters from '@/app/components/ActiveFilters'
 import CatalogPagination from '@/app/components/CatalogPagination'
+import LayoutToggle from '@/app/components/LayoutToggle'
 import ResourceList from '@/app/components/ResourceList'
 import ReloadButton from '@/app/components/ReloadButton'
 import SearchInput from '@/app/components/SearchInput'
@@ -60,7 +61,7 @@ export default async function ResourcepacksPage(props) {
 
   const CATEGORY_IDS = ['combat', 'cursed', 'decoration', 'modded', 'realistic', 'simplistic', 'themed', 'tweaks', 'utility', 'vanilla-like'];
   const FEATURE_IDS = ['audio', 'blocks', 'core-shaders', 'entities', 'environment', 'equipment', 'fonts', 'gui', 'items', 'locale', 'models'];
-  const RESOLUTION_IDS = ['8x-', '16x', '32x', '48x', '64x', '128x', '256x'];
+  const RESOLUTION_IDS = ['8x-', '16x', '32x', '48x', '64x', '128x', '256x', '512x+'];
 
   const processParam = (param) => {
     let decoded = decodeURIComponent(param.replace(/\+/g, '%2B'));
@@ -182,7 +183,7 @@ export default async function ResourcepacksPage(props) {
             <SearchLayoutCorrectionNote correction={layoutCorrection} />
             
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SortDropdown 
                   currentSort={sortBy} 
                   query={query} 
@@ -190,6 +191,17 @@ export default async function ResourcepacksPage(props) {
                   categoryPath="discover/resourcepacks"
                   searchParams={searchParams}
                 />
+                <LayoutToggle catalog="resourcepacks" />
+                {!error && data?.hits?.length > 0 && (
+                  <CatalogPagination
+                    compact
+                    page={page}
+                    totalPages={totalPages}
+                    pathname="/discover/resourcepacks"
+                    searchParams={searchParams}
+                    className="ml-auto"
+                  />
+                )}
               </div>
               <ActiveFilters categoryPath="discover/resourcepacks" dependencies={dependencies} />
             </div>
@@ -230,14 +242,6 @@ export default async function ResourcepacksPage(props) {
         </>
       ) : (
         <>
-          <CatalogPagination
-            page={page}
-            totalPages={totalPages}
-            pathname="/discover/resourcepacks"
-            searchParams={searchParams}
-            className="mb-6"
-          />
-
           <ResourceList resources={data.hits} type="resourcepack" />
 
           <CatalogPagination
@@ -245,7 +249,8 @@ export default async function ResourcepacksPage(props) {
             totalPages={totalPages}
             pathname="/discover/resourcepacks"
             searchParams={searchParams}
-            className="mt-8"
+            compact
+            className="mt-6 justify-end"
           />
         </>
       )}

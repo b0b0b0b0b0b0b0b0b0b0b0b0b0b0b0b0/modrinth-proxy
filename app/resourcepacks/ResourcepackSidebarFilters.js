@@ -10,11 +10,9 @@ import { appendDisclosureExclusionParams, catalogResetUrl, saveVisibleDisclosure
 import { copyOpenSourceParams, parseOpenSourceFilter, saveStoredOpenSource } from '@/lib/openSourceFilter'
 import { copyDependentParams } from '@/lib/dependentsFilter'
 import AdvancedExclusionsFilter from '@/app/components/AdvancedExclusionsFilter'
-import LicenseFilter from '@/app/components/LicenseFilter'
 import DependencyFilter from '@/app/components/DependencyFilter'
-import CatalogFilterOption from '@/app/components/CatalogFilterOption'
-import CatalogFilterSection from '@/app/components/CatalogFilterSection'
-import { useT } from '@/app/components/I18nProvider'
+import { ChipList, FilterCard, FilterChip, FilterGroup, VersionChips } from '@/app/components/FilterChips'
+import { useI18n } from '@/app/components/I18nProvider'
 import { categoryLabel } from '@/lib/i18n/label'
 
 const CATEGORIES = [
@@ -127,10 +125,11 @@ const RESOLUTIONS = [
   { id: '64x', name: '64x' },
   { id: '128x', name: '128x' },
   { id: '256x', name: '256x' },
+  { id: '512x+', name: '512x и больше' },
 ]
 
 export default function ResourcepackSidebarFilters({ onFilterChange, isMobile = false, initialVersions = null }) {
-  const t = useT()
+  const { t, locale } = useI18n()
   const router = useRouter()
   const searchParams = useSearchParams()
   const hookVersions = useMinecraftVersions()
@@ -170,7 +169,6 @@ export default function ResourcepackSidebarFilters({ onFilterChange, isMobile = 
   const [selectedResolutions, setSelectedResolutions] = useState(initialResolutions)
   const [excludedResolutions, setExcludedResolutions] = useState(initialExcludedResolutions)
   const [showAllVersions, setShowAllVersions] = useState(false)
-  const [versionSearch, setVersionSearch] = useState('')
 
   useEffect(() => {
     const parsedFilters = parseFacets()
@@ -276,174 +274,83 @@ export default function ResourcepackSidebarFilters({ onFilterChange, isMobile = 
     updateFilters({ r: next.included, xr: next.excluded })
   }
 
+  const byLabel = (list) => list
+    .map((item) => ({ ...item, label: categoryLabel(t, item.id, item.name) }))
+    .sort((a, b) => a.label.localeCompare(b.label, locale))
+  const sortedCategories = byLabel(CATEGORIES)
+  const sortedFeatures = byLabel(RESOURCEPACK_CATEGORIES)
+
   return (
     <div className={isMobile ? "w-full" : "hidden lg:block w-80 shrink-0"}>
       <div className="space-y-4">
-        <CatalogFilterSection
-          id="categories"
-          title={
-            <>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-              </svg>
-              {t('filter.categories')}
-            </>
-          }
-        >
-          <div className="space-y-1.5 pr-2">
-            {CATEGORIES.map(cat => (
-              <CatalogFilterOption
-                key={cat.id}
-                icon={cat.icon}
-                label={categoryLabel(t, cat.id, cat.name)}
-                selected={selectedCategories.includes(cat.id)}
-                excluded={excludedCategories.includes(cat.id)}
-                onInclude={() => toggleCategory(cat.id)}
-                onExclude={() => excludeCategory(cat.id)}
-              />
-            ))}
-          </div>
-        </CatalogFilterSection>
-
-        <CatalogFilterSection
-          id="features"
-          title={
-            <>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-              </svg>
-              {t('filter.features')}
-            </>
-          }
-        >
-          <div className="space-y-1.5 pr-2">
-            {RESOURCEPACK_CATEGORIES.map(feature => (
-              <CatalogFilterOption
-                key={feature.id}
-                icon={feature.icon}
-                label={categoryLabel(t, feature.id, feature.name)}
-                selected={selectedFeatures.includes(feature.id)}
-                excluded={excludedFeatures.includes(feature.id)}
-                onInclude={() => toggleFeature(feature.id)}
-                onExclude={() => excludeFeature(feature.id)}
-              />
-            ))}
-          </div>
-        </CatalogFilterSection>
-
-        <CatalogFilterSection
-          id="resolution"
-          title={
-            <>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              {t('filter.resolution')}
-            </>
-          }
-        >
-          <div className="space-y-1.5">
-            {RESOLUTIONS.map(res => (
-              <CatalogFilterOption
-                key={res.id}
-                label={categoryLabel(t, res.id, res.name)}
-                selected={selectedResolutions.includes(res.id)}
-                excluded={excludedResolutions.includes(res.id)}
-                onInclude={() => toggleResolution(res.id)}
-                onExclude={() => excludeResolution(res.id)}
-              />
-            ))}
-          </div>
-        </CatalogFilterSection>
-
-        <CatalogFilterSection
-          id="gameVersion"
-          title={
-            <>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-              </svg>
-              {t('filter.gameVersion')}
-            </>
-          }
-        >
-          
-          <div className="mb-2 relative">
-            <input
-              type="text"
-              placeholder={t('filter.search')}
-              value={versionSearch}
-              onChange={(e) => setVersionSearch(e.target.value)}
-              className="w-full px-3 py-2 pl-9 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white placeholder-gray-500 focus:outline-hidden focus:border-modrinth-green transition-colors"
+        <FilterCard>
+          <FilterGroup title={t('filter.gameVersion')}>
+            <VersionChips
+              release={MC_VERSIONS_RELEASE}
+              full={MC_VERSIONS_FULL}
+              selected={selectedVersions}
+              onToggle={toggleVersion}
+              showAll={showAllVersions}
+              onShowAll={() => setShowAllVersions(!showAllVersions)}
             />
-            <svg 
-              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500"
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m21 21-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0" />
-            </svg>
-          </div>
+          </FilterGroup>
+        </FilterCard>
 
-          <div className="space-y-1 max-h-52 overflow-y-auto custom-scrollbar pr-2 mb-2">
-            {(() => {
-              const versions = showAllVersions ? MC_VERSIONS_FULL : MC_VERSIONS_RELEASE
-              const filteredVersions = versionSearch
-                ? versions.filter(v => v.toLowerCase().includes(versionSearch.toLowerCase()))
-                : versions
-              
-              return filteredVersions.map(version => {
-                const isSelected = selectedVersions.includes(version)
-                return (
-                <button
-                  key={version}
-                  onClick={() => toggleVersion(version)}
-                  className={`w-full text-left px-3 py-1.5 rounded-full text-sm transition-all group flex items-center justify-between ${
-                    isSelected
-                      ? 'text-modrinth-green font-semibold hover:bg-gray-800'
-                      : 'text-gray-400 hover:bg-gray-800 hover:text-white'
-                  }`}
-                >
-                  <span>{version}</span>
-                  {isSelected && (
-                    <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  )}
-                </button>
-              )})
-            })()}
-          </div>
+        <FilterCard>
+          <FilterGroup title={t('filter.categories')}>
+            <ChipList
+              items={sortedCategories}
+              renderItem={(cat) => (
+                <FilterChip
+                  key={cat.id}
+                  label={cat.label}
+                  selected={selectedCategories.includes(cat.id)}
+                  excluded={excludedCategories.includes(cat.id)}
+                  onInclude={() => toggleCategory(cat.id)}
+                  onExclude={() => excludeCategory(cat.id)}
+                />
+              )}
+            />
+          </FilterGroup>
 
-          <div className="pt-2 border-t border-gray-800">
-            <button
-              onClick={() => setShowAllVersions(!showAllVersions)}
-              className="w-full flex items-center gap-2 px-2 py-1.5 rounded-sm transition-colors group"
-            >
-              <div className={`glass-check w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
-                showAllVersions 
-                  ? 'bg-modrinth-green border-modrinth-green' 
-                  : 'border-gray-600 group-hover:border-gray-500'
-              }`}>
-                {showAllVersions && (
-                  <svg className="w-3 h-3 text-black" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                )}
-              </div>
-              <span className="text-sm text-gray-400 group-hover:text-white transition-colors">
-                {t('filter.showAllVersions')}
-              </span>
-            </button>
-          </div>
-        </CatalogFilterSection>
+          <FilterGroup title={t('filter.features')}>
+            <ChipList
+              items={sortedFeatures}
+              limit={8}
+              storageKey="features"
+              renderItem={(feature) => (
+                <FilterChip
+                  key={feature.id}
+                  label={feature.label}
+                  selected={selectedFeatures.includes(feature.id)}
+                  excluded={excludedFeatures.includes(feature.id)}
+                  onInclude={() => toggleFeature(feature.id)}
+                  onExclude={() => excludeFeature(feature.id)}
+                />
+              )}
+            />
+          </FilterGroup>
 
-        <LicenseFilter />
+          <FilterGroup title={t('filter.resolution')}>
+            <ChipList
+              items={RESOLUTIONS}
+              renderItem={(res) => (
+                <FilterChip
+                  key={res.id}
+                  label={categoryLabel(t, res.id, res.name)}
+                  selected={selectedResolutions.includes(res.id)}
+                  excluded={excludedResolutions.includes(res.id)}
+                  onInclude={() => toggleResolution(res.id)}
+                  onExclude={() => excludeResolution(res.id)}
+                />
+              )}
+            />
+          </FilterGroup>
 
-        <DependencyFilter />
+          <DependencyFilter bare />
+        </FilterCard>
 
-        <AdvancedExclusionsFilter />
+        <AdvancedExclusionsFilter chips />
 
         {(selectedVersions.length > 0 || selectedCategories.length > 0 || excludedCategories.length > 0 || selectedFeatures.length > 0 || excludedFeatures.length > 0 || selectedResolutions.length > 0 || excludedResolutions.length > 0 || parseOpenSourceFilter(searchParams) !== 'none' || searchQuery) && (
           <div className="bg-modrinth-dark card-glass rounded-xl p-3">

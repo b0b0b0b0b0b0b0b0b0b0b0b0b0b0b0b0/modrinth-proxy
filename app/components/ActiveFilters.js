@@ -6,7 +6,7 @@ import { CATEGORIES } from '@/lib/categories'
 import { getFilterConfig, getCategoryName, getLoaderName, getPlatformName, getEnvironmentName } from '@/lib/filterConfig'
 import { SERVER_REGIONS, SERVER_LANGUAGES } from '@/lib/serverCategories'
 import { getDisclosureExclusionLabel, filterDisclosureIdsForCatalog, parseDisclosureExclusions, saveVisibleDisclosureExclusions } from '@/lib/disclosureExclusions'
-import { parseOpenSourceFilter, saveStoredOpenSource } from '@/lib/openSourceFilter'
+import { fileTypeParam, fileTypesForCatalog, parseFileTypes, parseOpenSourceFilter, saveStoredOpenSource } from '@/lib/openSourceFilter'
 import { formatDependentParam, parseDependentOptions } from '@/lib/dependentsFilter'
 import { useI18n } from './I18nProvider'
 import { categoryLabel, languageDisplayName, labeled, serverRegionLabel } from '@/lib/i18n/label'
@@ -156,6 +156,17 @@ export default function ActiveFilters({ categoryPath = 'plugins', dependencies =
     }
   }
   
+  parseFileTypes(searchParams)
+    .filter((id) => fileTypesForCatalog(categoryPath).includes(id))
+    .forEach((id) => {
+      activeFilters.push({
+        type: 'fileType',
+        id,
+        label: t(`filter.fileType.${id}`),
+        param: fileTypeParam(id),
+      })
+    })
+
   if (config.hasEnvironment) {
     const environment = searchParams.get('e')
     if (environment && (environment === 'client' || environment === 'server')) {
@@ -222,7 +233,10 @@ export default function ActiveFilters({ categoryPath = 'plugins', dependencies =
       if (processedKeys.has(key)) return
       processedKeys.add(key)
       
-      if (filterToRemove.type === 'openSource' && key === 'l') return
+      if (filterToRemove.type === 'openSource' && key === 'l') {
+        searchParams.getAll(key).filter((v) => !decodeURIComponent(v).startsWith('open_source')).forEach((v) => params.append(key, v))
+        return
+      }
       if (filterToRemove.type === 'sgv' && key === 'sgv') return
       if (filterToRemove.type === 'dependency' && key === 'dep') {
         depOptions
@@ -243,7 +257,8 @@ export default function ActiveFilters({ categoryPath = 'plugins', dependencies =
           (filterToRemove.type === 'sl' && key === 'sl') ||
           ((filterToRemove.type === 'platform' || filterToRemove.type === 'loader') && key === 'g') ||
           (filterToRemove.type === 'version' && key === 'v') ||
-          (filterToRemove.type === 'disclosure' && key === 'a')) {
+          (filterToRemove.type === 'disclosure' && key === 'a') ||
+          (filterToRemove.type === 'fileType' && key === 'l')) {
         const allValues = searchParams.getAll(key)
         const filteredValues = allValues.filter((v) => decodeURIComponent(v) !== filterToRemove.param && v !== filterToRemove.param)
         const uniqueValues = [...new Set(filteredValues)]

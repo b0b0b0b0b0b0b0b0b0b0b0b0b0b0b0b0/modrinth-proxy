@@ -6,6 +6,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useT } from './I18nProvider'
 import { useCatalogFilterOpen } from './CatalogFilterSection'
 import { labeled } from '@/lib/i18n/label'
+import { DropdownChip, FilterSubheading } from './FilterChips'
+import { AdditionalFilesChip, LicenseChip } from './LicenseFilter'
 import {
   EPILEPSY_EXCLUSION_ID,
   appendDisclosureExclusionParams,
@@ -225,7 +227,7 @@ function ExclusionRow({ item, selected, onToggle, nested = false }) {
   )
 }
 
-export default function AdvancedExclusionsFilter() {
+export default function AdvancedExclusionsFilter({ chips = false }) {
   const t = useT()
   const router = useRouter()
   const pathname = usePathname()
@@ -300,6 +302,62 @@ export default function AdvancedExclusionsFilter() {
       clearEpilepsyExclusionAck()
     }
   }, [queryString, pathname])
+
+  if (chips) {
+    const toggleId = (id) => requestIds(toggleDisclosureExclusion(selected, id))
+    return (
+      <div data-filter-section="advanced" className="rounded-xl card-glass bg-modrinth-dark">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={toggleOpen}
+          className="flex w-full items-center gap-2 px-4 py-3 text-left"
+        >
+          <h3 className="m-0 flex-1 text-base font-bold text-white">{t('filter.advancedShort')}</h3>
+          <Chevron open={open} />
+        </button>
+        {open && (
+          <div className="filter-section-body flex flex-col gap-4 px-4 pb-4">
+            <div>
+              <FilterSubheading>{t('filter.projectDetails')}</FilterSubheading>
+              <div className="flex flex-wrap gap-1.5">
+                <LicenseChip />
+                <AdditionalFilesChip />
+              </div>
+            </div>
+            <div>
+              <FilterSubheading>{t('filter.disclosures')}</FilterSubheading>
+              <div className="mb-2 flex gap-2 text-xs text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <span>{t('disc.persistHint')}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {tree.map((item) => (
+                  <DropdownChip
+                    key={item.id}
+                    icon={<BanIcon />}
+                    label={labeled(t, `disc.${item.id}`, item.label)}
+                    active={isItemActive(selected, item)}
+                    onToggle={() => toggleId(item.id)}
+                    options={item.children?.map((child) => ({
+                      id: child.id,
+                      label: labeled(t, `disc.${child.id}`, child.label),
+                      active: isItemActive(selected, child),
+                      onToggle: () => toggleId(child.id),
+                    }))}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        <PhotosensitivityWarningModal open={warningOpen} onConfirm={confirmWarning} />
+      </div>
+    )
+  }
 
   return (
     <div data-filter-section="advanced" className="overflow-hidden rounded-xl card-glass bg-modrinth-dark">

@@ -56,7 +56,24 @@
       "both": "Кліент і сервер",
       "clientOrServer": "Кліент або сервер",
       "singleplayer": "Адзіночная гульня"
-    }
+    },
+    "more": "Яшчэ",
+    "less": "Схаваць",
+    "nMore": "Яшчэ {n}",
+    "osiLicense": "Ліцэнзія OSI",
+    "projectDetails": "Пра праект",
+    "disclosures": "Пазнакі аўтара",
+    "advancedShort": "Дадаткова",
+    "additionalFiles": "Дад. файлы",
+    "fileType": {
+      "sources-jar": "JAR з зыходным кодам",
+      "dev-jar": "JAR для распрацоўкі",
+      "javadoc-jar": "JAR з Javadoc",
+      "signature": "Файл подпісу",
+      "required-resource-pack": "Абавязковы рэсурспак",
+      "optional-resource-pack": "Неабавязковы рэсурспак"
+    },
+    "shaderVersionHint": "Звычайна старыя шэйдары працуюць у новых версіях амаль без праблем."
   },
   "sort": {
     "relevance": "Рэлевантнасць",
@@ -589,7 +606,11 @@
     "paid": "Змяшчае платныя функцыі",
     "epilepsy": "Папярэджанне пра святлоадчувальнасць",
     "systems": "Узаемадзейнічае са знешнімі сістэмамі",
-    "derivative": "Вытворная праца на аснове:"
+    "derivative": "Вытворная праца на аснове:",
+    "persistHint": "Выключэнні захоўваюцца паміж візітамі. Чужая спасылка з фільтрамі заменіць іх.",
+    "mods": "Моды",
+    "datapacks": "Датапакі",
+    "plugins": "Плагіны"
   },
   "dl": {
     "pickVersion": "Выберыце версію",
@@ -839,6 +860,7 @@
     "roleplay": "Ролевыя",
     "creator-community": "Супольнасць аўтараў",
     "competitive": "Спаборніцкія",
-    "technical": "Тэхнічныя"
+    "technical": "Тэхнічныя",
+    "512x+": "512x і больш"
   }
 }

@@ -10,6 +10,7 @@ import MobileMenu from '@/app/modpacks/MobileMenu'
 import SortDropdown from '@/app/components/SortDropdown'
 import ActiveFilters from '@/app/components/ActiveFilters'
 import CatalogPagination from '@/app/components/CatalogPagination'
+import LayoutToggle from '@/app/components/LayoutToggle'
 import ResourceList from '@/app/components/ResourceList'
 import ReloadButton from '@/app/components/ReloadButton'
 import SearchInput from '@/app/components/SearchInput'
@@ -206,7 +207,7 @@ export default async function ModpacksPage(props) {
             <SearchLayoutCorrectionNote correction={layoutCorrection} />
             
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SortDropdown 
                   currentSort={sortBy} 
                   query={query} 
@@ -214,6 +215,17 @@ export default async function ModpacksPage(props) {
                   categoryPath="discover/modpacks"
                   searchParams={searchParams}
                 />
+                <LayoutToggle catalog="modpacks" />
+                {!error && data?.hits?.length > 0 && (
+                  <CatalogPagination
+                    compact
+                    page={page}
+                    totalPages={totalPages}
+                    pathname="/discover/modpacks"
+                    searchParams={searchParams}
+                    className="ml-auto"
+                  />
+                )}
               </div>
               <ActiveFilters categoryPath="discover/modpacks" dependencies={dependencies} />
             </div>
@@ -254,14 +266,6 @@ export default async function ModpacksPage(props) {
         </>
       ) : (
         <>
-          <CatalogPagination
-            page={page}
-            totalPages={totalPages}
-            pathname="/discover/modpacks"
-            searchParams={searchParams}
-            className="mb-6"
-          />
-
           <ResourceList resources={data.hits} type="modpack" />
 
           <CatalogPagination
@@ -269,7 +273,8 @@ export default async function ModpacksPage(props) {
             totalPages={totalPages}
             pathname="/discover/modpacks"
             searchParams={searchParams}
-            className="mt-8"
+            compact
+            className="mt-6 justify-end"
           />
         </>
       )}

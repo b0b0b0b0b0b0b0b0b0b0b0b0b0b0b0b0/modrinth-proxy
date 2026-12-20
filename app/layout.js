@@ -186,6 +186,24 @@ export default async function RootLayout({ children }) {
                     }
                   }
                 } catch (filterError) {}
+                try {
+                  var expandedKeys = JSON.parse(localStorage.getItem('catalog-filter-expanded') || '[]');
+                  var expandedCss = '';
+                  if (Array.isArray(expandedKeys)) {
+                    for (var ei = 0; ei < expandedKeys.length; ei++) {
+                      var expandKey = String(expandedKeys[ei]).replace(/[^a-zA-Z0-9_-]/g, '');
+                      if (!expandKey) continue;
+                      var expandScope = '[data-expand="' + expandKey + '"]';
+                      expandedCss += expandScope + ' .chip-extra{display:contents}' + expandScope + ' .chip-more{display:none}' + expandScope + ' .chip-less{display:inline-flex}' + expandScope + ' .chip-less-row{display:flex}' + expandScope + ' .chip-scroll{max-height:14rem;overflow-y:auto;padding-right:.25rem}';
+                    }
+                  }
+                  if (expandedCss) {
+                    var expandedStyle = document.createElement('style');
+                    expandedStyle.id = 'filter-expanded';
+                    expandedStyle.textContent = expandedCss;
+                    document.head.appendChild(expandedStyle);
+                  }
+                } catch (expandedError) {}
                 (function() {
                   var p = localStorage.getItem('color-palette') || 'pink';
                   var m = ${JSON.stringify(activeColorPalettesStoreDisclaimerUpdate)};

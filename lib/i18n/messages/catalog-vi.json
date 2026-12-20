@@ -55,7 +55,24 @@
       "both": "Client và server",
       "clientOrServer": "Client hoặc server",
       "singleplayer": "Chơi đơn"
-    }
+    },
+    "more": "Thêm",
+    "less": "Ẩn bớt",
+    "nMore": "Thêm {n}",
+    "osiLicense": "Giấy phép được OSI phê duyệt",
+    "projectDetails": "Chi tiết dự án",
+    "disclosures": "Công bố",
+    "advancedShort": "Nâng cao",
+    "additionalFiles": "Tệp bổ sung",
+    "fileType": {
+      "sources-jar": "JAR mã nguồn",
+      "dev-jar": "JAR phát triển",
+      "javadoc-jar": "JAR Javadoc",
+      "signature": "Tệp chữ ký",
+      "required-resource-pack": "Gói tài nguyên bắt buộc",
+      "optional-resource-pack": "Gói tài nguyên tùy chọn"
+    },
+    "shaderVersionHint": "Shader cũ thường vẫn chạy trên phiên bản mới gần như không gặp vấn đề."
   },
   "sort": {
     "relevance": "Liên quan",
@@ -435,7 +452,11 @@
     "paid": "Chứa tính năng trả phí",
     "epilepsy": "Cảnh báo nhạy cảm ánh sáng",
     "systems": "Tương tác với hệ thống bên ngoài",
-    "derivative": "Tác phẩm phái sinh dựa trên:"
+    "derivative": "Tác phẩm phái sinh dựa trên:",
+    "persistHint": "Các loại trừ được giữ giữa các lần truy cập. Liên kết có bộ lọc của người khác sẽ thay thế chúng.",
+    "mods": "Mod",
+    "datapacks": "Gói dữ liệu",
+    "plugins": "Plugin"
   },
   "dl": {
     "pickVersion": "Chọn phiên bản",
@@ -683,6 +704,7 @@
     "roleplay": "Nhập vai",
     "creator-community": "Cộng đồng sáng tạo",
     "competitive": "Thi đấu",
-    "technical": "Kỹ thuật"
+    "technical": "Kỹ thuật",
+    "512x+": "512x trở lên"
   }
 }

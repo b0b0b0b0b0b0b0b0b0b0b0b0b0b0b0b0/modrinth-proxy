@@ -55,7 +55,24 @@
       "both": "Klients un serveris",
       "clientOrServer": "Klients vai serveris",
       "singleplayer": "Singleplayer"
-    }
+    },
+    "more": "Vairāk",
+    "less": "Mazāk",
+    "nMore": "Vēl {n}",
+    "osiLicense": "OSI apstiprināta licence",
+    "projectDetails": "Projekta informācija",
+    "disclosures": "Atklājumi",
+    "advancedShort": "Papildu",
+    "additionalFiles": "Papildu faili",
+    "fileType": {
+      "sources-jar": "JAR ar pirmkodu",
+      "dev-jar": "Izstrādes JAR",
+      "javadoc-jar": "JAR ar Javadoc",
+      "signature": "Paraksta fails",
+      "required-resource-pack": "Obligāta resursu pakotne",
+      "optional-resource-pack": "Neobligāta resursu pakotne"
+    },
+    "shaderVersionHint": "Parasti vecie šeideri jaunākajās versijās darbojas gandrīz bez problēmām."
   },
   "sort": {
     "relevance": "Atbilstība",
@@ -435,7 +452,11 @@
     "paid": "Satur maksas funkcijas",
     "epilepsy": "Fotosensitivitātes brīdinājums",
     "systems": "Mijiedarbojas ar ārējām sistēmām",
-    "derivative": "Atvasināts darbs, balstīts uz:"
+    "derivative": "Atvasināts darbs, balstīts uz:",
+    "persistHint": "Izslēgumi saglabājas starp apmeklējumiem. Saite ar citu filtriem tos aizstās.",
+    "mods": "Modi",
+    "datapacks": "Datu pakotnes",
+    "plugins": "Spraudņi"
   },
   "dl": {
     "pickVersion": "Izvēlies versiju",
@@ -683,6 +704,7 @@
     "roleplay": "Roleplay",
     "creator-community": "Radītāju kopiena",
     "competitive": "Sacensību",
-    "technical": "Tehnisks"
+    "technical": "Tehnisks",
+    "512x+": "512x vai vairāk"
   }
 }

@@ -55,7 +55,24 @@
       "both": "クライアントとサーバー",
       "clientOrServer": "クライアントまたはサーバー",
       "singleplayer": "シングルプレイ"
-    }
+    },
+    "more": "もっと",
+    "less": "閉じる",
+    "nMore": "他 {n} 件",
+    "osiLicense": "OSI 承認ライセンス",
+    "projectDetails": "プロジェクト詳細",
+    "disclosures": "開示情報",
+    "advancedShort": "詳細設定",
+    "additionalFiles": "追加ファイル",
+    "fileType": {
+      "sources-jar": "ソースコード JAR",
+      "dev-jar": "開発用 JAR",
+      "javadoc-jar": "Javadoc JAR",
+      "signature": "署名ファイル",
+      "required-resource-pack": "必須リソースパック",
+      "optional-resource-pack": "任意リソースパック"
+    },
+    "shaderVersionHint": "古いシェーダーでも、新しいバージョンでほぼ問題なく動くことがほとんどです。"
   },
   "sort": {
     "relevance": "関連度",
@@ -435,7 +452,11 @@
     "paid": "有料機能を含みます",
     "epilepsy": "光過敏に関する警告",
     "systems": "外部システムと連携します",
-    "derivative": "次に基づく派生作品："
+    "derivative": "次に基づく派生作品：",
+    "persistHint": "除外設定は次回も保持されます。他の人のフィルター付きリンクを開くと置き換わります。",
+    "mods": "Mod",
+    "datapacks": "データパック",
+    "plugins": "プラグイン"
   },
   "dl": {
     "pickVersion": "バージョンを選択",
@@ -683,6 +704,7 @@
     "roleplay": "ロールプレイ",
     "creator-community": "クリエイターコミュニティ",
     "competitive": "競技",
-    "technical": "テクニカル"
+    "technical": "テクニカル",
+    "512x+": "512x 以上"
   }
 }

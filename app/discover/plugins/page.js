@@ -10,6 +10,7 @@ import MobileMenu from '@/app/plugins/MobileMenu'
 import SortDropdown from '@/app/components/SortDropdown'
 import ActiveFilters from '@/app/components/ActiveFilters'
 import CatalogPagination from '@/app/components/CatalogPagination'
+import LayoutToggle from '@/app/components/LayoutToggle'
 import ResourceList from '@/app/components/ResourceList'
 import ReloadButton from '@/app/components/ReloadButton'
 import SearchInput from '@/app/components/SearchInput'
@@ -226,7 +227,7 @@ export default async function PluginsPage(props) {
             <SearchLayoutCorrectionNote correction={layoutCorrection} />
             
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SortDropdown 
                   currentSort={sortBy} 
                   query={query} 
@@ -234,6 +235,17 @@ export default async function PluginsPage(props) {
                   categoryPath="discover/plugins"
                   searchParams={searchParams}
                 />
+                <LayoutToggle catalog="plugins" />
+                {!error && data?.hits?.length > 0 && (
+                  <CatalogPagination
+                    compact
+                    page={page}
+                    totalPages={totalPages}
+                    pathname="/discover/plugins"
+                    searchParams={searchParams}
+                    className="ml-auto"
+                  />
+                )}
               </div>
               <ActiveFilters categoryPath="discover/plugins" dependencies={dependencies} />
             </div>
@@ -274,14 +286,6 @@ export default async function PluginsPage(props) {
         </>
       ) : (
         <>
-          <CatalogPagination
-            page={page}
-            totalPages={totalPages}
-            pathname="/discover/plugins"
-            searchParams={searchParams}
-            className="mb-6"
-          />
-
           <ResourceList resources={data.hits} type="plugin" />
 
           <CatalogPagination
@@ -289,7 +293,8 @@ export default async function PluginsPage(props) {
             totalPages={totalPages}
             pathname="/discover/plugins"
             searchParams={searchParams}
-            className="mt-8"
+            compact
+            className="mt-6 justify-end"
           />
         </>
       )}

@@ -10,6 +10,7 @@ import MobileMenu from '@/app/shaders/MobileMenu'
 import SortDropdown from '@/app/components/SortDropdown'
 import ActiveFilters from '@/app/components/ActiveFilters'
 import CatalogPagination from '@/app/components/CatalogPagination'
+import LayoutToggle from '@/app/components/LayoutToggle'
 import ResourceList from '@/app/components/ResourceList'
 import ReloadButton from '@/app/components/ReloadButton'
 import SearchInput from '@/app/components/SearchInput'
@@ -209,7 +210,7 @@ export default async function ShadersPage(props) {
             <SearchLayoutCorrectionNote correction={layoutCorrection} />
             
             <div className="flex flex-col gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <SortDropdown 
                   currentSort={sortBy} 
                   query={query} 
@@ -217,6 +218,17 @@ export default async function ShadersPage(props) {
                   categoryPath="discover/shaders"
                   searchParams={searchParams}
                 />
+                <LayoutToggle catalog="shaders" />
+                {!error && data?.hits?.length > 0 && (
+                  <CatalogPagination
+                    compact
+                    page={page}
+                    totalPages={totalPages}
+                    pathname="/discover/shaders"
+                    searchParams={searchParams}
+                    className="ml-auto"
+                  />
+                )}
               </div>
               <ActiveFilters categoryPath="discover/shaders" dependencies={dependencies} />
             </div>
@@ -257,14 +269,6 @@ export default async function ShadersPage(props) {
         </>
       ) : (
         <>
-          <CatalogPagination
-            page={page}
-            totalPages={totalPages}
-            pathname="/discover/shaders"
-            searchParams={searchParams}
-            className="mb-6"
-          />
-
           <ResourceList resources={data.hits} type="shader" />
 
           <CatalogPagination
@@ -272,7 +276,8 @@ export default async function ShadersPage(props) {
             totalPages={totalPages}
             pathname="/discover/shaders"
             searchParams={searchParams}
-            className="mt-8"
+            compact
+            className="mt-6 justify-end"
           />
         </>
       )}
