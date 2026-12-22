@@ -46,6 +46,7 @@
   "overrides": {
     "picomatch@^2": "^2.3.2",
     "picomatch@^4": "^4.0.7",
+    "semver@^7": "^7.8.6",
     "serialize-javascript": "^7.1.4",
     "terser": "^5.51.3"
   },
