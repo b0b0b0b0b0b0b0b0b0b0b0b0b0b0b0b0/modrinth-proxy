@@ -738,6 +738,7 @@
     "serverIn": "サーバーに参加中",
     "serverInHint": "Pixel は Discord サーバーであなたを確認できています。",
     "dmFailed": "Pixel から DM を送れませんでした。Discord でサーバー名をクリック →「プライバシー設定」で「ダイレクトメッセージ」をオンにしてから、もう一度通知をオンにしてください。",
+    "dmNoAnswer": "Discord から Pixel に返事がありませんでした。少し待ってから、もう一度試してください。",
     "hello": "これからは、ダウンロードやお気に入りの MOD に新しいバージョンが出たら、ここでお知らせするね 🐾",
     "linked": "{user} がアカウントを {name} と連携しました。",
     "dmBlockedTitle": "Pixel はまだ DM を送れません",

@@ -738,6 +738,7 @@
     "serverIn": "Estás en el servidor",
     "serverInHint": "Pixel te ve en nuestro servidor de Discord.",
     "dmFailed": "Pixel no pudo escribirte por MD. En Discord, haz clic en el nombre de nuestro servidor → «Ajustes de privacidad» y activa «Mensajes directos». Luego vuelve a activar las notificaciones.",
+    "dmNoAnswer": "Discord no le ha respondido a Pixel. Inténtalo de nuevo en un minuto.",
     "hello": "A partir de ahora te escribiré aquí en cuanto un mod que descargaste o marcaste como favorito tenga una nueva versión 🐾",
     "linked": "{user} vinculó su cuenta con {name}.",
     "dmBlockedTitle": "Pixel aún no puede escribirte",

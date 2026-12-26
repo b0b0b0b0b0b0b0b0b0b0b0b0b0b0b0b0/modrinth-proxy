@@ -738,6 +738,7 @@
     "serverIn": "Du är på servern",
     "serverInHint": "Pixel ser dig på vår Discord-server.",
     "dmFailed": "Pixel kunde inte skicka ett DM till dig. Klicka på vår servers namn i Discord → ”Sekretessinställningar” och slå på ”Direktmeddelanden”. Slå sedan på aviseringarna igen.",
+    "dmNoAnswer": "Discord svarade inte Pixel just nu. Försök igen om en minut.",
     "hello": "Från och med nu skriver jag här så fort en mod du laddat ner eller favoritmarkerat får en ny version 🐾",
     "linked": "{user} kopplade sitt konto till {name}.",
     "dmBlockedTitle": "Pixel kan inte skriva till dig än",

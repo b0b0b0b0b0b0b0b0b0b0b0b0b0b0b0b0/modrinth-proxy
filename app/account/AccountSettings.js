@@ -303,7 +303,7 @@ export function NotificationSettings({ telegram, discord, trackDownloads: initia
       { discord: next },
       () => setDiscordNotify(next),
       () => setDiscordNotify(!next),
-      { discord_blocked: 'dcdm.dmFailed', discord_failed: 'dcdm.dmFailed' },
+      { discord_blocked: 'dcdm.dmFailed', discord_failed: 'dcdm.dmNoAnswer' },
     )
   const [notify, setNotify] = useState(telegram.notify)
   const [discordNotify, setDiscordNotify] = useState(discord.notify)

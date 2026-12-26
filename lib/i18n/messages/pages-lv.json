@@ -738,6 +738,7 @@
     "serverIn": "Tu esi serverī",
     "serverInHint": "Pikselis tevi redz mūsu Discord serverī.",
     "dmFailed": "Pikselim neizdevās tev uzrakstīt privāti. Discord noklikšķini uz mūsu servera nosaukuma → “Privātuma iestatījumi” un ieslēdz “Tiešās ziņas”. Tad ieslēdz paziņojumus vēlreiz.",
+    "dmNoAnswer": "Discord šobrīd neatbildēja Pikselim. Pamēģini vēlreiz pēc minūtes.",
     "hello": "No šī brīža rakstīšu šeit, tiklīdz modam, ko lejupielādēji vai pievienoji izlasei, iznāks jauna versija 🐾",
     "linked": "{user} sasaistīja savu kontu ar {name}.",
     "dmBlockedTitle": "Pikselis vēl nevar tev uzrakstīt",

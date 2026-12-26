@@ -756,6 +756,7 @@
     "serverIn": "You’re on the server",
     "serverInHint": "Pixel can see you on our Discord server.",
     "dmFailed": "Pixel couldn’t DM you. In Discord, click our server’s name → “Privacy Settings” and turn on “Direct Messages”. Then turn notifications on again.",
+    "dmNoAnswer": "Discord didn’t answer Pixel just now. Try again in a minute.",
     "hello": "From now on I’ll write here as soon as a mod you downloaded or favorited gets a new version 🐾",
     "linked": "{user} linked their account to {name}.",
     "dmBlockedTitle": "Pixel can’t message you yet",

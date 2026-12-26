@@ -738,6 +738,7 @@
     "serverIn": "你已在服务器中",
     "serverInHint": "Pixel 在我们的 Discord 服务器里看到你了。",
     "dmFailed": "Pixel 没能私信你。在 Discord 中点击我们服务器的名称 →「隐私设置」，打开「私信」，然后再打开一次通知。",
+    "dmNoAnswer": "Discord 刚才没有回应 Pixel。请过一分钟再试一次。",
     "hello": "从现在起，只要你下载或收藏的模组发布新版本，我就会在这里告诉你 🐾",
     "linked": "{user} 已将账号绑定到 {name}。",
     "dmBlockedTitle": "Pixel 暂时还不能私信你",

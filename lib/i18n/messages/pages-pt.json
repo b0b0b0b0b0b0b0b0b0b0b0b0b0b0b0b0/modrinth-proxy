@@ -738,6 +738,7 @@
     "serverIn": "Você está no servidor",
     "serverInHint": "O Pixel te vê no nosso servidor do Discord.",
     "dmFailed": "O Pixel não conseguiu te mandar DM. No Discord, clique no nome do nosso servidor → “Configurações de privacidade” e ative “Mensagens diretas”. Depois ative as notificações de novo.",
+    "dmNoAnswer": "O Discord não respondeu ao Pixel agora. Tente de novo em um minuto.",
     "hello": "A partir de agora vou escrever aqui assim que um mod que você baixou ou favoritou ganhar uma nova versão 🐾",
     "linked": "{user} vinculou a conta a {name}.",
     "dmBlockedTitle": "O Pixel ainda não consegue te escrever",

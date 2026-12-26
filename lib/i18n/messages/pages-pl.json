@@ -738,6 +738,7 @@
     "serverIn": "Jesteś na serwerze",
     "serverInHint": "Pixel widzi cię na naszym serwerze Discord.",
     "dmFailed": "Pixel nie mógł napisać do ciebie na priv. W Discordzie kliknij nazwę naszego serwera → „Ustawienia prywatności” i włącz „Wiadomości prywatne”. Potem włącz powiadomienia ponownie.",
+    "dmNoAnswer": "Discord nie odpowiedział teraz Pixelowi. Spróbuj ponownie za minutę.",
     "hello": "Od teraz będę tu pisać, gdy tylko mod, który pobrałeś lub dodałeś do ulubionych, dostanie nową wersję 🐾",
     "linked": "{user} połączył swoje konto z {name}.",
     "dmBlockedTitle": "Pixel jeszcze nie może do ciebie napisać",
